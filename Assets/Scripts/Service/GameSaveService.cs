@@ -9,6 +9,7 @@ public class GameSaveService : IService, IPreparable, IBootable, IOnShopEnter, I
 
     private ModifierService ModifierService { get; set; }
     private GameplayService GameplayService { get; set; }
+    private PlayerService PlayerService { get; set; }
     private GameDiscService GameDiscService { get; set; }
 
     public UniTask Prepare()
@@ -16,6 +17,7 @@ public class GameSaveService : IService, IPreparable, IBootable, IOnShopEnter, I
         var application = Application.Instance;
         ModifierService = application.GetService<ModifierService>();
         GameplayService = application.GetService<GameplayService>();
+        PlayerService = application.GetService<PlayerService>();
         GameDiscService = application.GetService<GameDiscService>();
 
         return UniTask.CompletedTask;
@@ -97,6 +99,8 @@ public class GameSaveService : IService, IPreparable, IBootable, IOnShopEnter, I
         {
             Save.Games.Add(disc.ToModel());
         }
+
+        Save.GameLevels = PlayerService.GameLevels;
 
         SaveManager.SaveData(Save);
     }

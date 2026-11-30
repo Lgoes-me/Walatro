@@ -11,6 +11,7 @@ public class Save : ISavable
     public int CurrentLevel { get; set; }
     public int CurrentBind { get; set; }
     public List<GameDiscModel> Games { get; set; }
+    public Dictionary<GameTag, int> GameLevels { get; set; }
 
     public Save()
     {
@@ -21,5 +22,6 @@ public class Save : ISavable
         CurrentLevel = 1;
         CurrentBind = 0;
         Games = new List<GameDiscModel>();
+        GameLevels = new Dictionary<GameTag, int>(); 
     }
 }

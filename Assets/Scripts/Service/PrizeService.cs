@@ -10,6 +10,7 @@ public class PrizeService : IService, IPreparable
     private ContentService ContentService { get; set; }
     private ModifierService ModifierService { get; set; }
     private GameDiscService GameDiscService { get; set; }
+    private PlayerService PlayerService { get; set; }
     private PrefabService PrefabService { get; set; }
 
     public UniTask Prepare()
@@ -20,6 +21,7 @@ public class PrizeService : IService, IPreparable
         ContentService = application.GetService<ContentService>();
         ModifierService = application.GetService<ModifierService>();
         GameDiscService = application.GetService<GameDiscService>();
+        PlayerService = application.GetService<PlayerService>();
         PrefabService = application.GetService<PrefabService>();
 
         return UniTask.CompletedTask;
@@ -39,7 +41,7 @@ public class PrizeService : IService, IPreparable
             { PrizeType.Item, 0 },
             { PrizeType.GameDisc, 40 },
             { PrizeType.Tarot, 0 },
-            { PrizeType.Planet, 0 },
+            { PrizeType.Planet, 20 },
         };
 
         var boosterPack = new BoosterPack(
@@ -87,7 +89,9 @@ public class PrizeService : IService, IPreparable
                 break;
                 
             case Planet planet:
-                
+                var tag = PrefabService.InstantiatePlanetPrize(planet, parent);
+                tag.AddComponent<SpinController>();
+                return tag;
                 break;
                 
             case GameDisc gameDisc:
@@ -123,7 +127,10 @@ public class PrizeService : IService, IPreparable
                 break;
                 
             case Planet planet:
-                
+                foreach(var tag in planet.GameTags)
+                {
+                    PlayerService.LevelGameUp(tag);
+                }
                 break;
                 
             case GameDisc gameDisc:

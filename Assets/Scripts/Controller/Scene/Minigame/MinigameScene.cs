@@ -22,7 +22,7 @@ public class MinigameScene : BaseAwaitableSceneWithResponse<MinigameSceneData, M
         SceneService = Application.GetService<SceneService>();
 
         MinigameController = Instantiate(Data.GameDisc.MinigameControllerPrefab);
-        MinigameController.Init(this);
+        MinigameController.Init(this, Data.GameDisc);
 
         CountdownCoroutine = StartCoroutine(CountdownEndMinigame());
     }
