@@ -33,7 +33,7 @@ public class TarotDataAssetReference : AssetReferenceT<TarotData>
 }
 
 [Serializable]
-public class PlanetDataAssetReference : AssetReferenceT<PlanetData>
+public class TagDataAssetReference : AssetReferenceT<TagData>
 {
-    public PlanetDataAssetReference(string guid) : base(guid) { }
+    public TagDataAssetReference(string guid) : base(guid) { }
 }

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6383173868597724311}
   - component: {fileID: 8062795787224591005}
   m_Layer: 0
-  m_Name: Prize
+  m_Name: PrizeItem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

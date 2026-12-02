@@ -27,5 +27,5 @@ public enum PrizeType
     Item,
     GameDisc,
     Tarot,
-    Planet
+    Tag
 }

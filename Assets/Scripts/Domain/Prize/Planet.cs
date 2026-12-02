@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Planet : IPrize
+public class Tag : IPrize
 {
     public string Id { get; private set; }
     public string Name { get; private set; }
@@ -9,7 +9,7 @@ public class Planet : IPrize
     public List<GameTag> GameTags { get; private set; }
     private string Description { get; set; }
 
-    public Planet(
+    public Tag(
         string id, 
         string name,
         Texture texture, 

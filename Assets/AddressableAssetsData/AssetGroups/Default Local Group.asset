@@ -21,12 +21,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4c9983e3cc9833643b939f50a08bd694
-    m_Address: Assets/Datas/Planets/Acao.asset
+    m_Address: Assets/Datas/Tags/Acao.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5573df738be106e45b92afc2215a3693
-    m_Address: Assets/Datas/Planets/Tiro.asset
+    m_Address: Assets/Datas/Tags/Tiro.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -36,12 +36,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 60e92c128cc6c0f4c888fc83c3693222
-    m_Address: Assets/Datas/Planets/Esporte.asset
+    m_Address: Assets/Datas/Tags/Esporte.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 82222a61c53b5724abdba416d54459b5
-    m_Address: Assets/Datas/Planets/Terror.asset
+    m_Address: Assets/Datas/Tags/Terror.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -56,7 +56,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ca175f3be427875479a6bc19bf781c25
-    m_Address: Assets/Datas/Planets/Aventura.asset
+    m_Address: Assets/Datas/Tags/Aventura.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

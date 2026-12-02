@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17cc2e43be286b940a1fc6aa45c1e51b, type: 3}
   m_Name: Esporte
-  m_EditorClassIdentifier: Assembly-CSharp::PlanetData
+  m_EditorClassIdentifier: Assembly-CSharp::TagData
   <Id>k__BackingField: 60e92c128cc6c0f4c888fc83c3693222
   <GameTags>k__BackingField: 02000000i
   <Texture>k__BackingField: {fileID: 0}

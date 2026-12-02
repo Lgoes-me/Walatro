@@ -1198,7 +1198,7 @@ MonoBehaviour:
     m_ShowGrid: 1
     m_GridAxis: 1
     m_gridOpacity: 0.5
-    m_NearestPlaneToHandleMode: 0
+    m_NearestTagoHandleMode: 0
   m_Rotation:
     m_Target: {x: 0.10811331, y: 0.48630643, z: -0.05872025, w: 0.86526626}
     speed: 2

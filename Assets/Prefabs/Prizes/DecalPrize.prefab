@@ -9,10 +9,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6037742572656057228}
+  - component: {fileID: 1259287566163304777}
   - component: {fileID: 7544487086916389100}
   - component: {fileID: 7062069566034138799}
   m_Layer: 0
-  m_Name: Adesivo
+  m_Name: DecalPrize
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33,6 +34,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1259287566163304777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1464057755106353232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cb91e78c97bed045b14257f31aef382, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DecalPrizeController
+  <Material>k__BackingField: {fileID: 2100000, guid: f7106aeb1dd4592469f5acbb9a696885, type: 2}
+  <MeshRenderer>k__BackingField: {fileID: 7062069566034138799}
 --- !u!33 &7544487086916389100
 MeshFilter:
   m_ObjectHideFlags: 0

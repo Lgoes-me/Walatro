@@ -2772,7 +2772,7 @@ MonoBehaviour:
     m_EditorAssetChanged: 0
   <Items>k__BackingField: []
   <Tarots>k__BackingField: []
-  <Planets>k__BackingField:
+  <Tags>k__BackingField:
   - m_AssetGUID: 4c9983e3cc9833643b939f50a08bd694
     m_SubObjectName: 
     m_SubObjectType: 
@@ -3843,8 +3843,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabService
   <GameDisc>k__BackingField: {fileID: 376631872941199056, guid: 111134f1ba19da74591a13a59a6b1ed2, type: 3}
-  <ModifierPrize>k__BackingField: {fileID: 1464057755106353232, guid: 61b87b01d3f5db844a8abcf0a25f039a, type: 3}
-  <PlanetPrize>k__BackingField: {fileID: 1464057755106353232, guid: 61b87b01d3f5db844a8abcf0a25f039a, type: 3}
+  <DecalPrize>k__BackingField: {fileID: 1259287566163304777, guid: 61b87b01d3f5db844a8abcf0a25f039a, type: 3}
+  <TagPrize>k__BackingField: {fileID: 4016583875353606437, guid: fd9b492321fcbad4c98ac3f62f0416d7, type: 3}
 --- !u!1 &1095542371
 GameObject:
   m_ObjectHideFlags: 0

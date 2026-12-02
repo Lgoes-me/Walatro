@@ -10,6 +10,7 @@ public class GameDiscController : MonoBehaviour, IPointerEnterHandler, IPointerE
     [field: SerializeField] private MeshRenderer MeshRenderer { get; set; }
 
     private GameDisc GameDisc { get; set; }
+    
     private bool Selectable { get; set; }
     
     private static readonly int BaseMapID = Shader.PropertyToID("_BaseMap");

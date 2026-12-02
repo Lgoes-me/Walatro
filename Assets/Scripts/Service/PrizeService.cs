@@ -41,7 +41,7 @@ public class PrizeService : IService, IPreparable
             { PrizeType.Item, 0 },
             { PrizeType.GameDisc, 40 },
             { PrizeType.Tarot, 0 },
-            { PrizeType.Planet, 20 },
+            { PrizeType.Tag, 20 },
         };
 
         var boosterPack = new BoosterPack(
@@ -65,7 +65,7 @@ public class PrizeService : IService, IPreparable
             PrizeType.Item => await GetPrizes<ItemDataAssetReference, ItemData, Item>(ContentService.Items),
             PrizeType.GameDisc => await GetPrizes<GameDiscDataAssetReference, GameDiscData, GameDisc>(ContentService.GameDiscs),
             PrizeType.Tarot => await GetPrizes<TarotDataAssetReference, TarotData, Tarot>(ContentService.Tarots),
-            PrizeType.Planet => await GetPrizes<PlanetDataAssetReference, PlanetData, Planet>(ContentService.Planets),
+            PrizeType.Tag => await GetPrizes<TagDataAssetReference, TagData, Tag>(ContentService.Tags),
             _ => new List<IPrize>(),
 
         };
@@ -76,7 +76,7 @@ public class PrizeService : IService, IPreparable
         switch (prize)
         {
             case Modifier modifier:
-                var adesivo = PrefabService.InstantiateModifierPrize(modifier, parent);
+                var adesivo = PrefabService.InstantiateModifierPrize(modifier, parent).gameObject;
                 adesivo.AddComponent<SpinController>();
                 return adesivo;
 
@@ -88,10 +88,10 @@ public class PrizeService : IService, IPreparable
                 
                 break;
                 
-            case Planet planet:
-                var tag = PrefabService.InstantiatePlanetPrize(planet, parent);
-                tag.AddComponent<SpinController>();
-                return tag;
+            case Tag tag:
+                var tagPrize = PrefabService.InstantiateTagPrize(tag, parent).gameObject;
+                tagPrize.AddComponent<SpinController>();
+                return tagPrize;
                 break;
                 
             case GameDisc gameDisc:
@@ -126,10 +126,10 @@ public class PrizeService : IService, IPreparable
                 
                 break;
                 
-            case Planet planet:
-                foreach(var tag in planet.GameTags)
+            case Tag tag:
+                foreach(var tagPrize in tag.GameTags)
                 {
-                    PlayerService.LevelGameUp(tag);
+                    PlayerService.LevelGameUp(tagPrize);
                 }
                 break;
                 
