@@ -42,7 +42,7 @@ public class DecalController : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Application.Instance.GetService<InterfaceService>().InfoDescriptor.Show(this.gameObject, Modifier, Modifier.Rarity);
+        Application.Instance.GetService<InterfaceService>().InfoDescriptor.Show(this.gameObject, Modifier);
     }
 
     public void OnPointerExit(PointerEventData eventData)

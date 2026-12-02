@@ -11,12 +11,12 @@ public class InfoDescriptorController : MonoBehaviour
     [field: SerializeField] private RectTransform Canvas { get; set; }
     [field: SerializeField] private Camera Camera { get; set; }
 
-    public void Show(GameObject focus, IInfoDescriptor info, Rarity rarity)
+    public void Show(GameObject focus, IInfoDescriptor info)
     {
         gameObject.SetActive(true);
 
         NameText.text = info.Name;
-        DescriptionText.text = info.GetDescription(rarity);
+        DescriptionText.text = info.GetDescription();
         
         if (focus.transform is RectTransform rectTransform)
         {

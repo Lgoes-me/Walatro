@@ -31,7 +31,7 @@ public class PrizeItemController : MonoBehaviour, IPointerEnterHandler, IPointer
         if (InfoDescriptor == null)
             return;
 
-        Application.Instance.GetService<InterfaceService>().InfoDescriptor.Show(this.gameObject, InfoDescriptor, InfoDescriptor.Rarity);
+        Application.Instance.GetService<InterfaceService>().InfoDescriptor.Show(this.gameObject, InfoDescriptor);
     }
 
     public void OnPointerExit(PointerEventData eventData)

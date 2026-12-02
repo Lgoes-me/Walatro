@@ -10,7 +10,7 @@ public class GameDiscController : MonoBehaviour, IPointerEnterHandler, IPointerE
     [field: SerializeField] private MeshRenderer MeshRenderer { get; set; }
 
     private GameDisc GameDisc { get; set; }
-    
+
     private bool Selectable { get; set; }
     
     private static readonly int BaseMapID = Shader.PropertyToID("_BaseMap");
@@ -60,7 +60,7 @@ public class GameDiscController : MonoBehaviour, IPointerEnterHandler, IPointerE
         if (!Selectable || GameDisc.Modifier is DiscModifier.None)
             return;
         
-        Application.Instance.GetService<InterfaceService>().InfoDescriptor.Show(this.gameObject, GameDisc, GameDisc.Rarity);
+        Application.Instance.GetService<InterfaceService>().InfoDescriptor.Show(this.gameObject, GameDisc);
     }
 
     public void OnPointerExit(PointerEventData eventData)

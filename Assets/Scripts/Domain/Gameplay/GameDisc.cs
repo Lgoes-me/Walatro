@@ -54,7 +54,7 @@ public class GameDisc: IBaseEventData, IInfoDescriptor, IPrize
         Modifier = modifier;
     }
     
-    public string GetDescription(Rarity rarity) => string.Format(Description ?? string.Empty, (this as IBaseEventData).GetTextParams(rarity));
+    public string GetDescription() => string.Format(Description ?? string.Empty, (this as IBaseEventData).GetTextParams(Rarity));
 
     public GameDiscModel ToModel()
     {

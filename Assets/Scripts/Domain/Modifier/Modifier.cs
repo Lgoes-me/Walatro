@@ -46,5 +46,5 @@ public class Modifier : IPrize, IBaseEventData, IInfoDescriptor
         ModifierTriggered?.Invoke();
     }
 
-    public string GetDescription(Rarity rarity) => string.Format(Description ?? string.Empty, (this as IBaseEventData).GetTextParams(rarity));
+    public string GetDescription() => string.Format(Description ?? string.Empty, (this as IBaseEventData).GetTextParams(Rarity));
 }
