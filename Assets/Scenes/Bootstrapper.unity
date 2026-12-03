@@ -3843,6 +3843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabService
   <GameDisc>k__BackingField: {fileID: 376631872941199056, guid: 111134f1ba19da74591a13a59a6b1ed2, type: 3}
+  <GameDiscPrize>k__BackingField: {fileID: 1526083923492459140, guid: d2fd22a492b84f84e9d7a07cb24d664e, type: 3}
   <DecalPrize>k__BackingField: {fileID: 1259287566163304777, guid: 61b87b01d3f5db844a8abcf0a25f039a, type: 3}
   <TagPrize>k__BackingField: {fileID: 4016583875353606437, guid: fd9b492321fcbad4c98ac3f62f0416d7, type: 3}
 --- !u!1 &1095542371
@@ -4536,7 +4537,7 @@ GameObject:
   - component: {fileID: 1221583505}
   - component: {fileID: 1221583504}
   m_Layer: 0
-  m_Name: RerrollButton
+  m_Name: RerollButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

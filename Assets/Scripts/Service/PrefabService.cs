@@ -6,6 +6,7 @@ using UnityEngine;
 public class PrefabService : MonoBehaviour, IService
 {
     [field: SerializeField] private GameDiscController GameDisc { get; set; }
+    [field: SerializeField] private GameDiscPrizeController GameDiscPrize { get; set; }
     [field: SerializeField] private DecalPrizeController DecalPrize { get; set; }
     [field: SerializeField] private TagPrizeController TagPrize { get; set; }
 
@@ -13,6 +14,15 @@ public class PrefabService : MonoBehaviour, IService
     {
         return Instantiate(
             GameDisc, 
+            pivot.position, 
+            Quaternion.identity, 
+            parent).Init(gameDisc);
+    }
+
+    public GameDiscPrizeController InstantiateGameDiscPrize(GameDisc gameDisc, Transform pivot, Transform parent)
+    {
+        return Instantiate(
+            GameDiscPrize, 
             pivot.position, 
             Quaternion.identity, 
             parent).Init(gameDisc);

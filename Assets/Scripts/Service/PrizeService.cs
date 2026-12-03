@@ -76,9 +76,9 @@ public class PrizeService : IService, IPreparable
         switch (prize)
         {
             case Modifier modifier:
-                var adesivo = PrefabService.InstantiateModifierPrize(modifier, parent).gameObject;
-                adesivo.AddComponent<SpinController>();
-                return adesivo;
+                var adesivo = PrefabService.InstantiateModifierPrize(modifier, parent);
+
+                return adesivo.gameObject;
 
             case Item item:
                 
@@ -89,19 +89,16 @@ public class PrizeService : IService, IPreparable
                 break;
                 
             case Tag tag:
-                var tagPrize = PrefabService.InstantiateTagPrize(tag, parent).gameObject;
-                tagPrize.AddComponent<SpinController>();
-                return tagPrize;
-                break;
+                var tagPrize = PrefabService.InstantiateTagPrize(tag, parent);
+
+                return tagPrize.gameObject;
                 
             case GameDisc gameDisc:
-                var disc = PrefabService.InstantiateGameDisc(gameDisc, parent, parent).gameObject;
+                var disc = PrefabService.InstantiateGameDiscPrize(gameDisc, parent, parent);
                 disc.transform.rotation = Quaternion.Euler(80, -178, 9);
                 disc.transform.localScale *= 0.75f;
 
-                disc.AddComponent<SpinController>();
-
-                return disc;
+                return disc.gameObject;
 
             default:
                 break;
