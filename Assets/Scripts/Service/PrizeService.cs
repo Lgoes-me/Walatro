@@ -37,9 +37,9 @@ public class PrizeService : IService, IPreparable
         var prizeTypeRarities = new Dictionary<PrizeType, int>()
         {
             { PrizeType.Modifier, 60 },
-            { PrizeType.Item, 0 },
+            { PrizeType.Item, 30 },
             { PrizeType.GameDisc, 40 },
-            { PrizeType.Tarot, 0 },
+            { PrizeType.Tarot, 20 },
             { PrizeType.Tag, 20 },
         };
 

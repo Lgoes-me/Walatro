@@ -3846,6 +3846,8 @@ MonoBehaviour:
   <GameDiscPrize>k__BackingField: {fileID: 1526083923492459140, guid: d2fd22a492b84f84e9d7a07cb24d664e, type: 3}
   <DecalPrize>k__BackingField: {fileID: 1259287566163304777, guid: 61b87b01d3f5db844a8abcf0a25f039a, type: 3}
   <TagPrize>k__BackingField: {fileID: 4016583875353606437, guid: fd9b492321fcbad4c98ac3f62f0416d7, type: 3}
+  <TarotPrize>k__BackingField: {fileID: 3599033008820980073, guid: 3c873b9583f95df4592284d00cb67876, type: 3}
+  <ItemPrize>k__BackingField: {fileID: 5602295240348199054, guid: 91ac0de2229f64148a38b6ca9adb8367, type: 3}
 --- !u!1 &1095542371
 GameObject:
   m_ObjectHideFlags: 0

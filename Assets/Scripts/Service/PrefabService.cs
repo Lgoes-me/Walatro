@@ -9,6 +9,8 @@ public class PrefabService : MonoBehaviour, IService
     [field: SerializeField] private GameDiscPrizeController GameDiscPrize { get; set; }
     [field: SerializeField] private DecalPrizeController DecalPrize { get; set; }
     [field: SerializeField] private TagPrizeController TagPrize { get; set; }
+    [field: SerializeField] private TarotPrizeController TarotPrize { get; set; }
+    [field: SerializeField] private ItemPrizeController ItemPrize { get; set; }
 
     public GameDiscController InstantiateGameDisc(GameDisc gameDisc, Transform pivot, Transform parent)
     {
@@ -49,11 +51,19 @@ public class PrefabService : MonoBehaviour, IService
 
     public BasePrizeController<Item> InstantiateItemPrize(Item item, Transform parent)
     {
-        return null;
+        return Instantiate(
+            ItemPrize, 
+            parent.position, 
+            Quaternion.identity, 
+            parent).Show(item);
     }
 
     public BasePrizeController<Tarot> InstantiateTarotPrize(Tarot tarot, Transform parent)
     {
-        return null;
+        return Instantiate(
+            TarotPrize, 
+            parent.position, 
+            Quaternion.identity, 
+            parent).Show(tarot);
     }
 }
