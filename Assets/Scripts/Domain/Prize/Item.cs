@@ -12,5 +12,15 @@ public class Item : IPrize
     {
     }
 
+    public BasePrizeController InstantiateButtonPrefab(Transform parent)
+    {
+        return Application.Instance.GetService<PrefabService>().InstantiateItemPrize(this, parent);
+    }
+
+    public void AddPrize()
+    {
+        
+    }
+
     public string GetDescription(Rarity rarity) => string.Format(Description ?? string.Empty, (this as IBaseEventData).GetTextParams(rarity));
 }

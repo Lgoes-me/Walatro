@@ -3,7 +3,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.EventSystems;
 using DG.Tweening;
 
-public class GameDiscPrizeController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class GameDiscPrizeController : BasePrizeController<GameDisc>, IPointerEnterHandler, IPointerExitHandler
 {
     [field: SerializeField] private Material DiscMaterial { get; set; }
     [field: SerializeField] private Material DecalMaterial { get; set; }
@@ -15,7 +15,7 @@ public class GameDiscPrizeController : MonoBehaviour, IPointerEnterHandler, IPoi
     
     private static readonly int BaseMapID = Shader.PropertyToID("_BaseMap");
 
-    public GameDiscPrizeController Init(GameDisc gameDisc)
+    public override BasePrizeController<GameDisc> Show(GameDisc gameDisc)
     {
         GameDisc = gameDisc;
         Selectable = false;
@@ -37,7 +37,7 @@ public class GameDiscPrizeController : MonoBehaviour, IPointerEnterHandler, IPoi
         return this;
     }
 
-    public void Hide()
+    public override void Hide()
     {
         foreach(var material in MeshRenderer.materials)
         {

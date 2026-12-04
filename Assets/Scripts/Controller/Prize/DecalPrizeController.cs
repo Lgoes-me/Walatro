@@ -3,7 +3,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.EventSystems;
 using DG.Tweening;
 
-public class DecalPrizeController : MonoBehaviour
+public class DecalPrizeController : BasePrizeController<Modifier>
 {
     [field: SerializeField] private Material Material { get; set; }
     [field: SerializeField] private MeshRenderer MeshRenderer { get; set; }
@@ -12,7 +12,7 @@ public class DecalPrizeController : MonoBehaviour
 
     private static readonly int BaseMapID = Shader.PropertyToID("Base_Map");
     
-    public DecalPrizeController Init(Modifier modifier)
+    public override BasePrizeController<Modifier> Show(Modifier modifier)
     {
         Modifier = modifier;
         
@@ -31,7 +31,7 @@ public class DecalPrizeController : MonoBehaviour
         return this;
     }
 
-    public void Hide()
+    public override void Hide()
     {
         foreach(var material in MeshRenderer.materials)
         {

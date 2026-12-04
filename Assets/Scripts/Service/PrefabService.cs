@@ -19,30 +19,41 @@ public class PrefabService : MonoBehaviour, IService
             parent).Init(gameDisc);
     }
 
-    public GameDiscPrizeController InstantiateGameDiscPrize(GameDisc gameDisc, Transform pivot, Transform parent)
+    public BasePrizeController<GameDisc> InstantiateGameDiscPrize(GameDisc gameDisc, Transform pivot, Transform parent)
     {
         return Instantiate(
             GameDiscPrize, 
             pivot.position, 
             Quaternion.identity, 
-            parent).Init(gameDisc);
+            parent).Show(gameDisc);
     }
     
-    public TagPrizeController InstantiateTagPrize(Tag tag, Transform parent)
+    public BasePrizeController<Tag> InstantiateTagPrize(Tag tag, Transform parent)
     {
         return Instantiate(
             TagPrize, 
             parent.position, 
             Quaternion.identity, 
-            parent).Init(tag);
+            parent).Show(tag);
     }
 
-    public DecalPrizeController InstantiateModifierPrize(Modifier modifier, Transform parent)
+    public BasePrizeController<Modifier> InstantiateModifierPrize(Modifier modifier, Transform parent)
     {
         return Instantiate(
             DecalPrize, 
             parent.position, 
             Quaternion.identity, 
-            parent).Init(modifier);
+            parent).Show(modifier);
+    }
+    
+
+    public BasePrizeController<Item> InstantiateItemPrize(Item item, Transform parent)
+    {
+        return null;
+    }
+
+    public BasePrizeController<Tarot> InstantiateTarotPrize(Tarot tarot, Transform parent)
+    {
+        return null;
     }
 }

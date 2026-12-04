@@ -49,7 +49,7 @@ public class PrizeManager : MonoBehaviour
     private void SelectItem(int i)
     {
         //feedback visual
-        PrizeService.AddPrize(BoosterPack.Prizes[i]);
+        BoosterPack.Prizes[i].AddPrize();
         
         //desativa outros botoes
         gameObject.SetActive(false);

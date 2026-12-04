@@ -44,6 +44,20 @@ public class GameDisc: IBaseEventData, IInfoDescriptor, IPrize
         MinigameControllerPrefab = minigameControllerPrefab;
     }
 
+    public BasePrizeController InstantiateButtonPrefab(Transform parent)
+    {
+        var disc = Application.Instance.GetService<PrefabService>().InstantiateGameDiscPrize(this, parent, parent);
+        disc.transform.rotation = Quaternion.Euler(80, -178, 9);
+        disc.transform.localScale *= 0.75f;
+
+        return disc;
+    }
+
+    public void AddPrize()
+    {
+        Application.Instance.GetService<GameDiscService>().ReceiveNewDisc(this);
+    }
+
     public void TriggerEventDelegate()
     {
         GameDiscTriggered?.Invoke();

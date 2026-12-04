@@ -3,7 +3,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.EventSystems;
 using DG.Tweening;
 
-public class TagPrizeController : MonoBehaviour
+public class TagPrizeController : BasePrizeController<Tag>
 {
     [field: SerializeField] private Material Material { get; set; }
     [field: SerializeField] private MeshRenderer MeshRenderer { get; set; }
@@ -12,7 +12,7 @@ public class TagPrizeController : MonoBehaviour
 
     private static readonly int BaseMapID = Shader.PropertyToID("Base_Map");
     
-    public TagPrizeController Init(Tag tag)
+    public override BasePrizeController<Tag> Show(Tag tag)
     {
         Tag = tag;
         
@@ -31,7 +31,7 @@ public class TagPrizeController : MonoBehaviour
         return this;
     }
 
-    public void Hide()
+    public override void Hide()
     {
         foreach(var material in MeshRenderer.materials)
         {

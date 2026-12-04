@@ -7,7 +7,7 @@ public class PrizeItemController : MonoBehaviour, IPointerEnterHandler, IPointer
 {
     [field: SerializeField] private WorldButtonController Button { get; set; }
     
-    private GameObject Child { get; set; }
+    private BasePrizeController Child { get; set; }
     private IPrize Prize { get; set; }
     private IInfoDescriptor InfoDescriptor { get; set; }
 
@@ -23,7 +23,7 @@ public class PrizeItemController : MonoBehaviour, IPointerEnterHandler, IPointer
             Destroy(Child);
         }
         
-        Child = Application.Instance.GetService<PrizeService>().InstantiateButton(Prize, this.transform);
+        Child = Prize.InstantiateButtonPrefab(this.transform);
     }
 
     public void OnPointerEnter(PointerEventData eventData)

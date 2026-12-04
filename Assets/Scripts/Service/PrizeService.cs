@@ -22,7 +22,6 @@ public class PrizeService : IService, IPreparable
         ModifierService = application.GetService<ModifierService>();
         GameDiscService = application.GetService<GameDiscService>();
         PlayerService = application.GetService<PlayerService>();
-        PrefabService = application.GetService<PrefabService>();
 
         return UniTask.CompletedTask;
     }
@@ -69,75 +68,6 @@ public class PrizeService : IService, IPreparable
             _ => new List<IPrize>(),
 
         };
-    }
-
-    public GameObject InstantiateButton(IPrize prize, Transform parent)
-    {
-        switch (prize)
-        {
-            case Modifier modifier:
-                var adesivo = PrefabService.InstantiateModifierPrize(modifier, parent);
-
-                return adesivo.gameObject;
-
-            case Item item:
-                
-                break;
-
-            case Tarot tarot:
-                
-                break;
-                
-            case Tag tag:
-                var tagPrize = PrefabService.InstantiateTagPrize(tag, parent);
-
-                return tagPrize.gameObject;
-                
-            case GameDisc gameDisc:
-                var disc = PrefabService.InstantiateGameDiscPrize(gameDisc, parent, parent);
-                disc.transform.rotation = Quaternion.Euler(80, -178, 9);
-                disc.transform.localScale *= 0.75f;
-
-                return disc.gameObject;
-
-            default:
-                break;
-        }
-
-        return null;
-    }
-
-    public void AddPrize(IPrize prize)
-    {
-        switch (prize)
-        {
-            case Modifier modifier:
-                ModifierService.AddModifier(modifier);
-                break;
-
-            case Item item:
-                
-                break;
-
-            case Tarot tarot:
-                
-                break;
-                
-            case Tag tag:
-                foreach(var tagPrize in tag.GameTags)
-                {
-                    PlayerService.LevelGameUp(tagPrize);
-                }
-                break;
-                
-            case GameDisc gameDisc:
-                GameDiscService.ReceiveNewDisc(gameDisc);
-                break;
-
-            default:
-                break;
-        }
-
     }
 
     private async UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(List<T1> contentList) 

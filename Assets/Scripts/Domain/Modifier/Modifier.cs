@@ -29,6 +29,16 @@ public class Modifier : IPrize, IBaseEventData, IInfoDescriptor
         Description = description;
     }
 
+    public BasePrizeController InstantiateButtonPrefab(Transform parent)
+    {
+        return Application.Instance.GetService<PrefabService>().InstantiateModifierPrize(this, parent);
+    }
+    
+    public void AddPrize()
+    {
+        Application.Instance.GetService<ModifierService>().AddModifier(this);
+    }
+
     public async UniTask DoCreatedEvent()
     {
         foreach (var listener in Events)

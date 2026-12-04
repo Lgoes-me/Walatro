@@ -23,5 +23,18 @@ public class Tag : IPrize, IInfoDescriptor
         Description = description;
     }
 
+    public BasePrizeController InstantiateButtonPrefab(Transform parent)
+    {
+        return Application.Instance.GetService<PrefabService>().InstantiateTagPrize(this, parent);
+    }
+
+    public void AddPrize()
+    {
+        foreach(var tagPrize in GameTags)
+        {
+            Application.Instance.GetService<PlayerService>().LevelGameUp(tagPrize);
+        }
+    }
+
     public string GetDescription() => string.Format(Description);
 }
