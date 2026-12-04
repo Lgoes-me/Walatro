@@ -8,10 +8,6 @@ public class PrizeService : IService, IPreparable
     private GameSaveService GameSaveService { get; set; }
     private RandomService RandomService { get; set; }
     private ContentService ContentService { get; set; }
-    private ModifierService ModifierService { get; set; }
-    private GameDiscService GameDiscService { get; set; }
-    private PlayerService PlayerService { get; set; }
-    private PrefabService PrefabService { get; set; }
 
     public UniTask Prepare()
     {
@@ -19,9 +15,6 @@ public class PrizeService : IService, IPreparable
         GameSaveService = application.GetService<GameSaveService>();
         RandomService = application.GetService<RandomService>();
         ContentService = application.GetService<ContentService>();
-        ModifierService = application.GetService<ModifierService>();
-        GameDiscService = application.GetService<GameDiscService>();
-        PlayerService = application.GetService<PlayerService>();
 
         return UniTask.CompletedTask;
     }
@@ -66,7 +59,6 @@ public class PrizeService : IService, IPreparable
             PrizeType.Tarot => await GetPrizes<TarotDataAssetReference, TarotData, Tarot>(ContentService.Tarots),
             PrizeType.Tag => await GetPrizes<TagDataAssetReference, TagData, Tag>(ContentService.Tags),
             _ => new List<IPrize>(),
-
         };
     }
 
