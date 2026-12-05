@@ -29,8 +29,11 @@ public class PrizeManager : MonoBehaviour
 
             var item = Items[index];
             item.Init(BoosterPack.Prizes[index], () => SelectItem(index));
+
+            var size = Mathf.Min(BoosterPack.Size, BoosterPack.Prizes.Count) - 1;
+
             item.transform.position = new Vector3(
-                -8 + ((16/(float)(Mathf.Min(BoosterPack.Size, BoosterPack.Prizes.Count) - 0)) * index), 
+                -8 + ((16/(float)(size != 0 ? size : 1) * index)), 
                 item.transform.position.y, 
                 item.transform.position.z);
 

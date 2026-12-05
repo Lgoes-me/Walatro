@@ -32,7 +32,7 @@ public class PrizeService : IService, IPreparable
             { PrizeType.Modifier, 60 },
             { PrizeType.Item, 30 },
             { PrizeType.GameDisc, 40 },
-            { PrizeType.Tarot, 20 },
+            { PrizeType.Tarot, 0 },
             { PrizeType.Tag, 20 },
         };
 
