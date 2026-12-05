@@ -22,6 +22,7 @@ public class GameplayScene : BaseScene<GameplaySceneData>
     private EventsService EventsService { get; set; }
     private GameDiscService GameDiscService { get; set; }
     private EnvironmentService EnvironmentService { get; set; }
+    private PlayerService PlayerService { get; set; }
     
     private Gameplay Gameplay { get; set; }
 
@@ -32,11 +33,12 @@ public class GameplayScene : BaseScene<GameplaySceneData>
         EventsService = Application.GetService<EventsService>();
         GameDiscService = Application.GetService<GameDiscService>();
         EnvironmentService = Application.GetService<EnvironmentService>();
+        PlayerService = Application.GetService<PlayerService>();
         
         Gameplay = GameplayService.CreateGameplay();
 
         Gameplay.SetMinigames(5);
-        Gameplay.SetVidas(3);
+        Gameplay.SetVidas(3 + PlayerService.GetStat(Stat.VidasExtras));
 
         Gameplay.OnGameplayUpdatedEvent += UpdateTexts;
 

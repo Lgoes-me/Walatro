@@ -25,7 +25,8 @@ public class PlayerService : IService, IPreparable, IStartable, IOnGameOver
     }
     
     public async UniTask StartSave()
-    {
+    {   
+        Items = new List<Item>();
         GameLevels = GameSaveService.Save.GameLevels;
         BaseStats = GameSaveService.Save.Stats;
 
@@ -87,9 +88,8 @@ public class PlayerService : IService, IPreparable, IStartable, IOnGameOver
 
     public int GetStat(Stat stat)
     {
-        return 0;
+        return Stats.GetData(stat);
     }
-
 
     public UniTask OnGameOver()
     {

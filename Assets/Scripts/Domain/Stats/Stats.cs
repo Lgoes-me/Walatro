@@ -63,6 +63,6 @@ public class Stats
 public enum Stat
 {
     Unknown = 0,
-    Vida = 1,
-    Reroll = 1,
+    VidasExtras = 1,
+    Reroll = 2,
 }

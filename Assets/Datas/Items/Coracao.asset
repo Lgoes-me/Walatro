@@ -17,3 +17,5 @@ MonoBehaviour:
     <Stats>k__BackingField:
     - key: 1
       value: 1
+  <Prefab>k__BackingField: {fileID: 0}
+  <Description>k__BackingField: 1 de vida adicional
