@@ -4,37 +4,52 @@ using UnityEngine;
 
 public class PlayerService : IService, IPreparable, IStartable, IOnGameOver
 {
-    public List<Modifier> PlayerModifiers { get; private set; }
+    public List<Item> Items { get; private set; }
     public Dictionary<GameTag, int> GameLevels { get; private set; }
+    public Stats BaseStats { get; private set; }
+    
+    private Stats Stats { get; set; }
 
     private GameSaveService GameSaveService { get; set; }
     private ContentService ContentService { get; set; }
+    private EnvironmentService EnvironmentService { get; set; }
     
     public UniTask Prepare()
     {
         var application = Application.Instance;
         GameSaveService = application.GetService<GameSaveService>();
         ContentService = application.GetService<ContentService>();
+        EnvironmentService = application.GetService<EnvironmentService>();
         
         return UniTask.CompletedTask;
     }
     
-    public UniTask StartSave()
+    public async UniTask StartSave()
     {
-        //todo nao deveria vir do save
-        /*
-
-        foreach (var modifierModel in GameSaveService.Save.Modifiers)
-        {
-            var modifier = await ContentService.GetModifierFromModel(modifierModel);
-            PlayerModifiers.Add(modifier);
-        }*/
-        
         GameLevels = GameSaveService.Save.GameLevels;
+        BaseStats = GameSaveService.Save.Stats;
 
-        return UniTask.CompletedTask;
+        Stats = new Stats(BaseStats);
+
+        await LoadItems();
     }
-    
+
+    public async UniTask LoadItems()
+    {        
+        foreach (var itemModel in GameSaveService.Save.Items)
+        {
+            var item = await ContentService.GetItemFromModel(itemModel);
+            AddItem(item);
+        } 
+    }
+
+    public void AddItem(Item item)
+    {
+        Stats.Add(item.Stats);
+        Items.Add(item);
+        EnvironmentService.ItemManager.ShowItem(item);
+    }
+
     public int GetGameLevel(GameTag game)
     {
         if (GameLevels.TryGetValue(game, out var level))
@@ -70,9 +85,17 @@ public class PlayerService : IService, IPreparable, IStartable, IOnGameOver
         };
     }
 
+    public int GetStat(Stat stat)
+    {
+        return 0;
+    }
+
+
     public UniTask OnGameOver()
     {
-        //PlayerModifiers.Clear();
+        Stats = new Stats();
+        GameLevels.Clear();
+
         return UniTask.CompletedTask;
     }
 }

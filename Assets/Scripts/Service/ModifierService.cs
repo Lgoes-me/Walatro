@@ -41,13 +41,7 @@ public class ModifierService : IService, IPreparable, IBootable, IStartable, IOn
         foreach (var modifierModel in GameSaveService.Save.Modifiers)
         {
             var modifier = await ContentService.GetModifierFromModel(modifierModel);
-            await modifier.DoCreatedEvent();
-            Modifiers.Add(modifier);
-            
-            if (!EnvironmentService.DecalManager.ShowDecal(modifier))
-            {
-                Debug.LogWarning("LIMITE DE MODIFIERS");
-            }
+            await AddModifier(modifier);
         } 
     }
 
@@ -57,15 +51,11 @@ public class ModifierService : IService, IPreparable, IBootable, IStartable, IOn
         return UniTask.CompletedTask;
     }
 
-    public void AddModifier(Modifier modifier)
+    public async UniTask AddModifier(Modifier modifier)
     {
-        modifier.DoCreatedEvent().Forget();
+        await modifier.DoCreatedEvent();
         Modifiers.Add(modifier);
-
-        if (!EnvironmentService.DecalManager.ShowDecal(modifier))
-        {
-            Debug.LogWarning("LIMITE DE MODIFIERS");
-        }
+        EnvironmentService.DecalManager.ShowDecal(modifier);
     }
 
     private void ClearModifiers()

@@ -5,7 +5,7 @@ public class DecalManager : MonoBehaviour
 {
     [field: SerializeField] private List<DecalController> Decals { get; set; }
 
-    public bool ShowDecal(Modifier modifier)
+    public void ShowDecal(Modifier modifier)
     {
         var decals = new List<DecalController>();
 
@@ -19,11 +19,10 @@ public class DecalManager : MonoBehaviour
 
         if (decals.Count == 0)
         {
-            return false;
+            return;
         }
 
         decals[Random.Range(0, decals.Count)].Show(modifier);
-        return true;
     }
 
     public void HideAll()

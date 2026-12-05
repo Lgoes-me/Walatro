@@ -69,6 +69,17 @@ public class ContentService : MonoBehaviour, IService, IPreparable
         throw new Exception("Invalid gameDisc");
     }
 
+    public async UniTask<Item> GetItemFromModel(ItemModel itemModel)
+    {
+        if (AvailableItems.TryGetValue(itemModel.Id, out var itemDataAsset))
+        {
+            var itemData = await itemDataAsset.LoadAssetAsyncIfValid();
+            return itemData.ToDomain(itemModel);
+        }
+
+        throw new Exception("Invalid item");
+    }
+
 #if UNITY_EDITOR
     [ContextMenu("ForceLoadContent")]
     private void ForceLoadContent()

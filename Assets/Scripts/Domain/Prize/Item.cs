@@ -3,9 +3,10 @@ using Cysharp.Threading.Tasks;
 
 public class Item : IPrize
 {
+    public string Id { get; private set; }
     public string Name { get; private set; }
+    public Stats Stats { get; private set; }
     public Texture Texture { get; private set; }
-    public Rarity Rarity { get; private set; }
     private string Description { get; set; }
 
     public Item()

@@ -101,6 +101,14 @@ public class GameSaveService : IService, IPreparable, IBootable, IOnShopEnter, I
         }
 
         Save.GameLevels = PlayerService.GameLevels;
+        Save.Stats = PlayerService.BaseStats;
+        
+        Save.Items.Clear();
+        
+        foreach (var item in PlayerService.Items)
+        {
+            Save.Items.Add(new ItemModel(item.Id));
+        }
 
         SaveManager.SaveData(Save);
     }

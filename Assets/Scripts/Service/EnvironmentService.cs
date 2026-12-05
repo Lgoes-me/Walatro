@@ -13,12 +13,16 @@ public class EnvironmentService: MonoBehaviour, IService, IOnGameOver
     public DecalManager DecalManager { get; set; }
 
     [field: SerializeField] 
+    public ItemManager ItemManager { get; set; }
+
+    [field: SerializeField] 
     public GameDiscManager GameDiscManager { get; set; }
 
     public UniTask OnGameOver()
     {
         GameDiscManager.HideAll();
         DecalManager.HideAll();
+        ItemManager.HideAll();
         return UniTask.CompletedTask;
     }
 
