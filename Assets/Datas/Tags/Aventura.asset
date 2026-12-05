@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Aventura
   m_EditorClassIdentifier: Assembly-CSharp::TagData
   <Id>k__BackingField: ca175f3be427875479a6bc19bf781c25
-  <GameTags>k__BackingField: 03000000i
+  <GameTag>k__BackingField: 3
   <Texture>k__BackingField: {fileID: 0}
   <Description>k__BackingField: 

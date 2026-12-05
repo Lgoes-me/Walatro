@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Terror
   m_EditorClassIdentifier: Assembly-CSharp::TagData
   <Id>k__BackingField: 82222a61c53b5724abdba416d54459b5
-  <GameTags>k__BackingField: 01000000i
+  <GameTag>k__BackingField: 1
   <Texture>k__BackingField: {fileID: 0}
   <Description>k__BackingField: 

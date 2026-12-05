@@ -36,7 +36,7 @@ public class Modifier : IPrize, IBaseEventData, IInfoDescriptor
     
     public void AddPrize()
     {
-        Application.Instance.GetService<ModifierService>().AddModifier(this);
+        Application.Instance.GetService<ModifierService>().AddModifier(this).Forget();
     }
 
     public async UniTask DoCreatedEvent()
