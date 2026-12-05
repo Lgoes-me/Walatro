@@ -8,6 +8,7 @@ public class PrizeService : IService, IPreparable
     private GameSaveService GameSaveService { get; set; }
     private RandomService RandomService { get; set; }
     private ContentService ContentService { get; set; }
+    private PlayerService PlayerService { get; set; }
 
     public UniTask Prepare()
     {
@@ -15,6 +16,7 @@ public class PrizeService : IService, IPreparable
         GameSaveService = application.GetService<GameSaveService>();
         RandomService = application.GetService<RandomService>();
         ContentService = application.GetService<ContentService>();
+        PlayerService = application.GetService<PlayerService>();
 
         return UniTask.CompletedTask;
     }
@@ -37,9 +39,9 @@ public class PrizeService : IService, IPreparable
         };
 
         var boosterPack = new BoosterPack(
-            RandomService.RandomWightedValue<int>(sizeRarities) + (false ? 1 : 0),
+            RandomService.RandomWightedValue<int>(sizeRarities) + PlayerService.GetStat(Stat.ExtraBoosterSize),
             RandomService.RandomWightedValue<PrizeType>(prizeTypeRarities),
-            false
+            PlayerService.GetStat(Stat.Reroll) > 0 
         );
 
         var prize = await GetPrizeItems(boosterPack.PrizeType);

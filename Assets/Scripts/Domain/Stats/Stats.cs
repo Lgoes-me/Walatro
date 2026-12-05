@@ -65,4 +65,5 @@ public enum Stat
     Unknown = 0,
     VidasExtras = 1,
     Reroll = 2,
+    ExtraBoosterSize = 3,
 }
