@@ -85,11 +85,11 @@ public class ContentService : MonoBehaviour, IService, IPreparable
     private void ForceLoadContent()
     {
         GameBoxes = Extensions.LoadAllAdressablesOfType<GameBoxDataAssetReference, GameBoxData>("Assets/Datas/Boxes");
-        GameDiscs = Extensions.LoadAllAdressablesOfType<GameDiscDataAssetReference, GameDiscData>("Assets/Datas/Discs");
-        Modifiers = Extensions.LoadAllAdressablesOfType<ModifierDataAssetReference, ModifierData>("Assets/Datas/Modifiers");
-        Items = Extensions.LoadAllAdressablesOfType<ItemDataAssetReference, ItemData>("Assets/Datas/Items");
-        Tarots = Extensions.LoadAllAdressablesOfType<TarotDataAssetReference, TarotData>("Assets/Datas/Tarots");
-        Tags = Extensions.LoadAllAdressablesOfType<TagDataAssetReference, TagData>("Assets/Datas/Tags");
+        GameDiscs = Extensions.LoadAllPrizeAdressablesOfType<GameDiscDataAssetReference, GameDiscData, GameDisc>("Assets/Datas/Discs");
+        Modifiers = Extensions.LoadAllPrizeAdressablesOfType<ModifierDataAssetReference, ModifierData, Modifier>("Assets/Datas/Modifiers");
+        Items = Extensions.LoadAllPrizeAdressablesOfType<ItemDataAssetReference, ItemData, Item>("Assets/Datas/Items");
+        Tarots = Extensions.LoadAllPrizeAdressablesOfType<TarotDataAssetReference, TarotData, Tarot>("Assets/Datas/Tarots");
+        Tags = Extensions.LoadAllPrizeAdressablesOfType<TagDataAssetReference, TagData, Tag>("Assets/Datas/Tags");
 
         EditorUtility.SetDirty(this);
         AssetDatabase.SaveAssets();

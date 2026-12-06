@@ -103,18 +103,37 @@ public static class Extensions
         return list;
     }
 
-    public static List<T> LoadAllAdressablesOfType<T, U>(string folder = "Assets") 
-        where T : AssetReferenceT<U>
-        where U : ScriptableObject
+    public static List<T> LoadAllAdressablesOfType<T, T1>(string folder = "Assets") 
+        where T : AssetReferenceT<T1>
+        where T1 : ScriptableObject
     {
         var list = new List<T>();
 
-        foreach (var file in AssetDatabase.FindAssets($"t:{typeof(U)}", new[] {folder}))
+        foreach (var file in AssetDatabase.FindAssets($"t:{typeof(T1)}", new[] {folder}))
         {
             var assetPath = AssetDatabase.GUIDToAssetPath(file);
             var assetGUID = AssetDatabase.AssetPathToGUID(assetPath);
             
             list.Add((T) Activator.CreateInstance(typeof(T), assetGUID));
+        }
+        
+        return list;
+    }
+
+    public static List<T> LoadAllPrizeAdressablesOfType<T, T1, T2>(string folder = "Assets") 
+        where T : BasePrizeDataAssetReference<T1, T2>
+        where T1 : PrizeData<T2>
+        where T2 : IPrize
+    {
+        var list = new List<T>();
+
+        foreach (var file in AssetDatabase.FindAssets($"t:{typeof(T1)}", new[] {folder}))
+        {
+            var assetPath = AssetDatabase.GUIDToAssetPath(file);
+            var assetGUID = AssetDatabase.AssetPathToGUID(assetPath);
+            var assetId = AssetDatabase.LoadAssetAtPath<T1>(assetPath).Id;
+            
+            list.Add((T) Activator.CreateInstance(typeof(T), assetGUID, assetId));
         }
         
         return list;

@@ -3,37 +3,51 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 
 [Serializable]
-public class ModifierDataAssetReference : AssetReferenceT<ModifierData>
-{
-    public ModifierDataAssetReference(string guid) : base(guid) { }
-}
-
-[Serializable]
 public class GameBoxDataAssetReference : AssetReferenceT<GameBoxData>
 {
     public GameBoxDataAssetReference(string guid) : base(guid) { }
 }
 
 [Serializable]
-public class GameDiscDataAssetReference : AssetReferenceT<GameDiscData>
+public abstract class BasePrizeDataAssetReference<T, T1> : AssetReferenceT<T> 
+    where T : PrizeData<T1>
+    where T1 : IPrize
 {
-    public GameDiscDataAssetReference(string guid) : base(guid) { }
+    [field: SerializeField]
+    public string PrizeId { get; set; }
+
+    public BasePrizeDataAssetReference(string guid, string prizeId) : base(guid)
+    {
+        PrizeId = prizeId;        
+    }
 }
 
 [Serializable]
-public class ItemDataAssetReference : AssetReferenceT<ItemData>
+public class ModifierDataAssetReference : BasePrizeDataAssetReference<ModifierData, Modifier>
 {
-    public ItemDataAssetReference(string guid) : base(guid) { }
+    public ModifierDataAssetReference(string guid, string prizeId) : base(guid, prizeId) { }
 }
 
 [Serializable]
-public class TarotDataAssetReference : AssetReferenceT<TarotData>
+public class GameDiscDataAssetReference : BasePrizeDataAssetReference<GameDiscData, GameDisc>
 {
-    public TarotDataAssetReference(string guid) : base(guid) { }
+    public GameDiscDataAssetReference(string guid, string prizeId) : base(guid, prizeId) { }
 }
 
 [Serializable]
-public class TagDataAssetReference : AssetReferenceT<TagData>
+public class ItemDataAssetReference : BasePrizeDataAssetReference<ItemData, Item>
 {
-    public TagDataAssetReference(string guid) : base(guid) { }
+    public ItemDataAssetReference(string guid, string prizeId) : base(guid, prizeId) { }
+}
+
+[Serializable]
+public class TarotDataAssetReference : BasePrizeDataAssetReference<TarotData, Tarot>
+{
+    public TarotDataAssetReference(string guid, string prizeId) : base(guid, prizeId) { }
+}
+
+[Serializable]
+public class TagDataAssetReference : BasePrizeDataAssetReference<TagData, Tag>
+{
+    public TagDataAssetReference(string guid, string prizeId) : base(guid, prizeId) { }
 }

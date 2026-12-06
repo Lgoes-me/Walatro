@@ -8,6 +8,8 @@ public class PrizeService : IService, IPreparable
     private GameSaveService GameSaveService { get; set; }
     private RandomService RandomService { get; set; }
     private ContentService ContentService { get; set; }
+    private GameDiscService GameDiscService { get; set; }
+    private ModifierService ModifierService { get; set; }
     private PlayerService PlayerService { get; set; }
 
     public UniTask Prepare()
@@ -16,6 +18,8 @@ public class PrizeService : IService, IPreparable
         GameSaveService = application.GetService<GameSaveService>();
         RandomService = application.GetService<RandomService>();
         ContentService = application.GetService<ContentService>();
+        GameDiscService = application.GetService<GameDiscService>();
+        ModifierService = application.GetService<ModifierService>();
         PlayerService = application.GetService<PlayerService>();
 
         return UniTask.CompletedTask;
@@ -55,22 +59,43 @@ public class PrizeService : IService, IPreparable
     {
         return prizeType switch
         {
-            PrizeType.Modifier => await GetPrizes<ModifierDataAssetReference, ModifierData, Modifier>(ContentService.Modifiers),
-            PrizeType.Item => await GetPrizes<ItemDataAssetReference, ItemData, Item>(ContentService.Items),
-            PrizeType.GameDisc => await GetPrizes<GameDiscDataAssetReference, GameDiscData, GameDisc>(ContentService.GameDiscs),
-            PrizeType.Tarot => await GetPrizes<TarotDataAssetReference, TarotData, Tarot>(ContentService.Tarots),
-            PrizeType.Tag => await GetPrizes<TagDataAssetReference, TagData, Tag>(ContentService.Tags),
+            PrizeType.Modifier => await GetPrizes<ModifierDataAssetReference, ModifierData, Modifier>(ContentService.Modifiers, ModifierService.Modifiers),
+            PrizeType.Item => await GetPrizes<ItemDataAssetReference, ItemData, Item>(ContentService.Items, PlayerService.Items),
+            PrizeType.GameDisc => await GetPrizes<GameDiscDataAssetReference, GameDiscData, GameDisc>(ContentService.GameDiscs, new List<GameDisc>()),
+            PrizeType.Tarot => await GetPrizes<TarotDataAssetReference, TarotData, Tarot>(ContentService.Tarots, new List<Tarot>()),
+            PrizeType.Tag => await GetPrizes<TagDataAssetReference, TagData, Tag>(ContentService.Tags, new List<Tag>()),
             _ => new List<IPrize>(),
         };
     }
 
-    private async UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(List<T1> contentList) 
-        where T1 : AssetReferenceT<T2>
+    private async UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(List<T1> contentList, List<T3> toRemove) 
+        where T1 : BasePrizeDataAssetReference<T2, T3>
         where T2 : PrizeData<T3>
         where T3 : IPrize
     {
+        var contentToRemove = new List<T1>();
+
         var prizes = new List<IPrize>();
         var prizeList = new List<T1>(contentList);
+
+        foreach (var item in prizeList)
+        {
+            foreach (var prize in toRemove)
+            {
+                if (prize.Id != item.PrizeId)
+                    continue;
+
+                contentToRemove.Add(item);
+                break;      
+            }
+        }
+
+        foreach (var element in contentToRemove)
+        {
+            prizeList.Remove(element);
+        }
+
+        //todo Paralelizar
 
         for (int i = 0; i < 6; i++)
         {

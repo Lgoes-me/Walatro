@@ -3,6 +3,7 @@ using Cysharp.Threading.Tasks;
 
 public class Tarot : IPrize
 {
+    public string Id { get; private set; }
     public string Name { get; private set; }
     public Texture Texture { get; private set; }
     public Rarity Rarity { get; private set; }
