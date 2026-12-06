@@ -2927,28 +2927,33 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: 1b9dc8727e2383c479893c7b862d8afb
   - m_AssetGUID: 8a8e8e23e907fb64185f7e9c1225268a
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: 8a8e8e23e907fb64185f7e9c1225268a
   <Modifiers>k__BackingField:
   - m_AssetGUID: ccc25c7feb9cb1d4cae56ccce3463063
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: ccc25c7feb9cb1d4cae56ccce3463063
   - m_AssetGUID: a3a73555cebc6b641a4a2c484abb820e
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: a3a73555cebc6b641a4a2c484abb820e
   <Items>k__BackingField:
   - m_AssetGUID: 00898c66562edf340bcc3df11596c30d
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: 00898c66562edf340bcc3df11596c30d
   <Tarots>k__BackingField: []
   <Tags>k__BackingField:
   - m_AssetGUID: 4c9983e3cc9833643b939f50a08bd694
@@ -2956,26 +2961,31 @@ MonoBehaviour:
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: 4c9983e3cc9833643b939f50a08bd694
   - m_AssetGUID: ca175f3be427875479a6bc19bf781c25
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: ca175f3be427875479a6bc19bf781c25
   - m_AssetGUID: 60e92c128cc6c0f4c888fc83c3693222
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: 60e92c128cc6c0f4c888fc83c3693222
   - m_AssetGUID: 82222a61c53b5724abdba416d54459b5
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: 82222a61c53b5724abdba416d54459b5
   - m_AssetGUID: 5573df738be106e45b92afc2215a3693
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: 5573df738be106e45b92afc2215a3693
 --- !u!1 &622422277 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8256134651489076907, guid: a01a04f1846c4af46880bff8d161c4c1, type: 3}

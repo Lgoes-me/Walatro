@@ -74,7 +74,7 @@ public class PrizeService : IService, IPreparable
         where T3 : IPrize
     {
         var contentToRemove = new List<T1>();
-
+        var prizeTasks = new List<UniTask<T2>>();
         var prizes = new List<IPrize>();
         var prizeList = new List<T1>(contentList);
 
@@ -95,8 +95,6 @@ public class PrizeService : IService, IPreparable
             prizeList.Remove(element);
         }
 
-        //todo Paralelizar
-
         for (int i = 0; i < 6; i++)
         {
             var prizeDataAsset = RandomService.RandomElement(prizeList);
@@ -105,10 +103,17 @@ public class PrizeService : IService, IPreparable
                 break;
             
             prizeList.Remove(prizeDataAsset);
+            prizeTasks.Add(prizeDataAsset.LoadAssetAsyncIfValid());
+        }
 
-            var prizeData = await prizeDataAsset.LoadAssetAsyncIfValid();
+        var loadedDatas = await UniTask.WhenAll(prizeTasks);
+        
+        foreach (var prizeData in loadedDatas)
+        {
+            if (prizeData == null)
+                continue;
+
             var prize = prizeData.ToDomain();
-
             prizes.Add(prize);
         }
 
