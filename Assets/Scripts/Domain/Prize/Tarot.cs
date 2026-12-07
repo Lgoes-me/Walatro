@@ -6,17 +6,17 @@ public class Tarot : IPrize
     public string Id { get; private set; }
     public string Name { get; private set; }
     public Texture Texture { get; private set; }
-    public ITarotBehaviour TarotBehaviour { get; private set; }
-    public ITarotAction TarotAction { get; private set; }
+    public ITarotBehaviour Behaviour { get; private set; }
+    public ITarotAction Action { get; private set; }
     private string Description { get; set; }
 
-    public Tarot(string id, string name, Texture texture, ITarotBehaviour tarotBehaviour, ITarotAction tarotAction, string description)
+    public Tarot(string id, string name, Texture texture, ITarotBehaviour behaviour, ITarotAction action, string description)
     {
         Id = id;
         Name = name;
         Texture = texture;
-        TarotBehaviour = tarotBehaviour;
-        TarotAction = tarotAction;
+        Behaviour = behaviour;
+        Action = action;
         Description = description;
     }
 
@@ -25,9 +25,9 @@ public class Tarot : IPrize
         return Application.Instance.GetService<PrefabService>().InstantiateTarotPrize(this, parent);
     }
 
-    public UniTask AddPrize()
+    public async UniTask AddPrize()
     {
-        return UniTask.CompletedTask;
+        await Behaviour.Invoke(this);
     }
     
     public string GetDescription(Rarity rarity) => string.Format(Description ?? string.Empty, (this as IBaseEventData).GetTextParams(rarity));

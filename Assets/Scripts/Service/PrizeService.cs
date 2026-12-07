@@ -54,6 +54,28 @@ public class PrizeService : IService, IPreparable
 
         return boosterPack;
     }
+
+    public BoosterPack CreateTarotOptions(int size, Tarot tarot)
+    {
+        var prizes = new List<IPrize>();
+
+        var boosterPack = new BoosterPack(
+            size,
+            PrizeType.TarotOption,
+            PlayerService.GetStat(Stat.Reroll) > 0 
+        );
+
+        var games = RandomService.RandomNonRepeatingList(GameDiscService.Games, 6);
+
+        foreach (var game in games)
+        {
+            prizes.Add(new OwnedGameDisc(game, tarot));
+        }
+
+        boosterPack.SetPrizes(prizes);
+
+        return boosterPack;
+    }
     
     public async UniTask<List<IPrize>> GetPrizeItems(PrizeType prizeType)
     {

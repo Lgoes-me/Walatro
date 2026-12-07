@@ -32,5 +32,6 @@ public enum PrizeType
     Item,
     GameDisc,
     Tarot,
-    Tag
+    Tag,
+    TarotOption
 }

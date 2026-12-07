@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Unity.Cinemachine;
@@ -35,9 +36,30 @@ public class EnvironmentService: MonoBehaviour, IService, IOnGameOver
         var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
         PrizeManager.Show(boosterPack, RerollItems);
 
-        async UniTask RerollItems()
+        async void RerollItems()
         {
             var prizes = await Application.Instance.GetService<PrizeService>().GetPrizeItems(boosterPack.PrizeType);
+            boosterPack.SetPrizes(prizes);
+            boosterPack.UseReroll();
+            PrizeManager.Show(boosterPack, RerollItems);
+        }
+    }
+    
+    public void ShowTarotOptions(BoosterPack boosterPack, Tarot tarot)
+    {
+        PrizeManager.Show(boosterPack, RerollItems);
+
+        void RerollItems()
+        {
+            var prizes = new List<IPrize>();
+
+            var games = Application.Instance.GetService<RandomService>().RandomNonRepeatingList(Application.Instance.GetService<GameDiscService>().Games, 6);
+
+            foreach (var game in games)
+            {
+                prizes.Add(new OwnedGameDisc(game, tarot));
+            }
+
             boosterPack.SetPrizes(prizes);
             boosterPack.UseReroll();
             PrizeManager.Show(boosterPack, RerollItems);

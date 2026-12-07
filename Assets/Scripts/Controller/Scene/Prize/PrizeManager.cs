@@ -13,16 +13,16 @@ public class PrizeManager : MonoBehaviour
     private InterfaceService InterfaceService { get; set; }
 
     private BoosterPack BoosterPack { get; set; }
-    private Func<UniTask> RerollItemsFunc { get; set; }
+    private Action RerollItemsAction { get; set; }
 
-    public void Show(BoosterPack boosterPack, Func<UniTask> rerollItems)
+    public void Show(BoosterPack boosterPack, Action rerollItems)
     {
         GameSaveService = Application.Instance.GetService<GameSaveService>();
         PrizeService = Application.Instance.GetService<PrizeService>();
         InterfaceService = Application.Instance.GetService<InterfaceService>();
 
         BoosterPack = boosterPack;
-        RerollItemsFunc = rerollItems;
+        RerollItemsAction = rerollItems;
 
         InterfaceService.ScreenMouseDetector.Disable();
         
@@ -46,7 +46,7 @@ public class PrizeManager : MonoBehaviour
             }
         }
 
-        RerollButton.Init(() => RerollItems().Forget());
+        RerollButton.Init(RerollItems);
         RerollButton.gameObject.SetActive(BoosterPack.HasReroll);
 
         gameObject.SetActive(true);
@@ -54,19 +54,20 @@ public class PrizeManager : MonoBehaviour
     
     private async UniTask SelectItem(int i)
     {
+        gameObject.SetActive(false);
+        
         //feedback visual
         await BoosterPack.Prizes[i].AddPrize();
         
         //desativa outros botoes
-        gameObject.SetActive(false);
         InterfaceService.ScreenMouseDetector.Enable();
     }
 
-    private async UniTask RerollItems()
+    private void RerollItems()
     {
         //feedback visual
         //load desativando botões
         gameObject.SetActive(false);
-        await RerollItemsFunc();
+        RerollItemsAction.Invoke();
     }
 }
