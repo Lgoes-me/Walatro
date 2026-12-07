@@ -21,6 +21,7 @@ public class DuplicateGame : ITarotAction
 {
     public UniTask Invoke(GameDisc gameDisc)
     {
+        Application.Instance.GetService<GameDiscService>().ReceiveNewDisc(gameDisc.Clone());
         return UniTask.CompletedTask;
     }
 }

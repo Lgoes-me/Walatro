@@ -76,6 +76,11 @@ public class GameDisc: IBaseEventData, IInfoDescriptor, IPrize
     {
         return new GameDiscModel(Id, Modifier);
     }
+
+    public GameDisc Clone()
+    {
+        return (GameDisc)MemberwiseClone();
+    }
 }
 
 public enum GameTag
