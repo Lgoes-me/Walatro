@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 16c046632cf8e624c9737ca97957db76
+    m_Address: Assets/Datas/Tarots/Teste.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1b9dc8727e2383c479893c7b862d8afb
     m_Address: Assets/Datas/Discs/KickTheBall.asset
     m_ReadOnly: 0
