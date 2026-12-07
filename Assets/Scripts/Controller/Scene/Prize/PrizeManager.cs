@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -12,23 +13,25 @@ public class PrizeManager : MonoBehaviour
     private InterfaceService InterfaceService { get; set; }
 
     private BoosterPack BoosterPack { get; set; }
+    private Func<UniTask> RerollItemsFunc { get; set; }
 
-    public async UniTask Show()
+    public void Show(BoosterPack boosterPack, Func<UniTask> rerollItems)
     {
         GameSaveService = Application.Instance.GetService<GameSaveService>();
         PrizeService = Application.Instance.GetService<PrizeService>();
         InterfaceService = Application.Instance.GetService<InterfaceService>();
 
+        BoosterPack = boosterPack;
+        RerollItemsFunc = rerollItems;
+
         InterfaceService.ScreenMouseDetector.Disable();
         
-        BoosterPack = await PrizeService.CreateBoosterPack();
-
         for (int i = 0; i < Items.Count && i < BoosterPack.Prizes.Count; i++)
         {
             var index = i;
-
             var item = Items[index];
-            item.Init(BoosterPack.Prizes[index], () => SelectItem(index));
+
+            item.Init(BoosterPack.Prizes[index], () => SelectItem(index).Forget());
 
             var size = Mathf.Min(BoosterPack.Size, BoosterPack.Prizes.Count) - 1;
 
@@ -49,10 +52,10 @@ public class PrizeManager : MonoBehaviour
         gameObject.SetActive(true);
     }
     
-    private void SelectItem(int i)
+    private async UniTask SelectItem(int i)
     {
         //feedback visual
-        BoosterPack.Prizes[i].AddPrize();
+        await BoosterPack.Prizes[i].AddPrize();
         
         //desativa outros botoes
         gameObject.SetActive(false);
@@ -61,9 +64,9 @@ public class PrizeManager : MonoBehaviour
 
     private async UniTask RerollItems()
     {
+        //feedback visual
         //load desativando botões
-        var prizes = await PrizeService.GetPrizeItems(BoosterPack.PrizeType); 
-        BoosterPack.SetPrizes(prizes);
-        //rerenderiza botoes
+        gameObject.SetActive(false);
+        await RerollItemsFunc();
     }
 }

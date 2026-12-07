@@ -36,6 +36,25 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         return Random.Next(totalWeight);
     }
     
+    public List<T> RandomNonRepeatingList<T>(List<T> baseList, int count)
+    {
+        var responseList = new List<T>(); 
+        var list = new List<T>(baseList);
+        
+        for (int i = 0; i < count; i++)
+        {
+            var response = RandomElement(list);
+            
+            if (response == null)
+                break;
+            
+            list.Remove(response);
+            responseList.Add(response);
+        }
+
+        return responseList;
+    }
+    
     public T RandomElement<T>(List<T> list)
     {
         if (list.Count == 0)
@@ -62,10 +81,10 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
             { Rarity.Legendary, 1 },
         };
         
-        return RandomWightedValue(rarities);
+        return RandomWeightedValue(rarities);
     }
     
-    public T RandomWightedValue<T>(Dictionary<T, int> rarities)
+    public T RandomWeightedValue<T>(Dictionary<T, int> rarities)
     {        
         var pesoTotal = 0;
 

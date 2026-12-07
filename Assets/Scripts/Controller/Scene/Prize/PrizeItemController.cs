@@ -20,7 +20,7 @@ public class PrizeItemController : MonoBehaviour, IPointerEnterHandler, IPointer
 
         if (Child != null)
         {
-            Destroy(Child);
+            Destroy(Child.gameObject);
         }
         
         Child = Prize.InstantiateButtonPrefab(this.transform);

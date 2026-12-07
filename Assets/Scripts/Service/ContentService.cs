@@ -13,6 +13,7 @@ public class ContentService : MonoBehaviour, IService, IPreparable
     [field: SerializeField] public List<GameDiscDataAssetReference> GameDiscs { get; private set; }
     [field: SerializeField] public List<ModifierDataAssetReference> Modifiers { get; private set; }
     [field: SerializeField] public List<ItemDataAssetReference> Items { get; private set; }
+    
     [field: SerializeField] public List<TarotDataAssetReference> Tarots { get; private set; }
     [field: SerializeField] public List<TagDataAssetReference> Tags { get; private set; }
     
@@ -20,8 +21,6 @@ public class ContentService : MonoBehaviour, IService, IPreparable
     private Dictionary<string, GameDiscDataAssetReference> AvailableGameDiscs { get; set; }
     private Dictionary<string, ModifierDataAssetReference> AvailableModifiers { get; set; }
     private Dictionary<string, ItemDataAssetReference> AvailableItems { get; set; }
-    private Dictionary<string, TarotDataAssetReference> AvailableTarots { get; set; }
-    private Dictionary<string, TagDataAssetReference> AvailableTags { get; set; }
 
     public UniTask Prepare()
     {
@@ -29,9 +28,6 @@ public class ContentService : MonoBehaviour, IService, IPreparable
         AvailableGameDiscs = GameDiscs.ToAssetReferenceDictionary();
         AvailableModifiers = Modifiers.ToAssetReferenceDictionary();
         AvailableItems = Items.ToAssetReferenceDictionary();
-        AvailableTarots = Tarots.ToAssetReferenceDictionary();
-        AvailableTags = Tags.ToAssetReferenceDictionary();
-
         return UniTask.CompletedTask;
     }
     

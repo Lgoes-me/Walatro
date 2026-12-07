@@ -38,13 +38,13 @@ public class PrizeService : IService, IPreparable
             { PrizeType.Modifier, 60 },
             { PrizeType.Item, 30 },
             { PrizeType.GameDisc, 40 },
-            { PrizeType.Tarot, 0 },
+            { PrizeType.Tarot, 50 },
             { PrizeType.Tag, 20 },
         };
 
         var boosterPack = new BoosterPack(
-            RandomService.RandomWightedValue<int>(sizeRarities) + PlayerService.GetStat(Stat.ExtraBoosterSize),
-            RandomService.RandomWightedValue<PrizeType>(prizeTypeRarities),
+            RandomService.RandomWeightedValue<int>(sizeRarities) + PlayerService.GetStat(Stat.ExtraBoosterSize),
+            RandomService.RandomWeightedValue<PrizeType>(prizeTypeRarities),
             PlayerService.GetStat(Stat.Reroll) > 0 
         );
 
@@ -73,10 +73,10 @@ public class PrizeService : IService, IPreparable
         where T2 : PrizeData<T3>
         where T3 : IPrize
     {
+        var prizeList = new List<T1>(contentList);
         var contentToRemove = new List<T1>();
         var prizeTasks = new List<UniTask<T2>>();
         var prizes = new List<IPrize>();
-        var prizeList = new List<T1>(contentList);
 
         foreach (var item in prizeList)
         {
@@ -95,14 +95,10 @@ public class PrizeService : IService, IPreparable
             prizeList.Remove(element);
         }
 
-        for (int i = 0; i < 6; i++)
+        var prizeDataAssets = RandomService.RandomNonRepeatingList(prizeList, 6);
+
+        foreach (var prizeDataAsset in prizeDataAssets)
         {
-            var prizeDataAsset = RandomService.RandomElement(prizeList);
-            
-            if (prizeDataAsset == null)
-                break;
-            
-            prizeList.Remove(prizeDataAsset);
             prizeTasks.Add(prizeDataAsset.LoadAssetAsyncIfValid());
         }
 

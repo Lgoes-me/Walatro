@@ -5,11 +5,8 @@ using UnityEngine;
 public class ModifierData : PrizeData<Modifier>
 {
     [field: SerializeField] public List<Rarity> AvailableRarities { get; private set; }
-
     [field: SerializeField] public Texture Texture { get; private set; }
-
     [field: SerializeReference] public BaseEventListener[] Events { get; private set; }
-    
     [field: SerializeField] [field: TextArea(5,5)] private string Description { get; set; }
 
     public Modifier ToDomain(ModifierModel model)

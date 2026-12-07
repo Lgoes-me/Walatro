@@ -2954,7 +2954,13 @@ MonoBehaviour:
     m_SubObjectGUID: 
     m_EditorAssetChanged: 0
     <PrizeId>k__BackingField: 00898c66562edf340bcc3df11596c30d
-  <Tarots>k__BackingField: []
+  <Tarots>k__BackingField:
+  - m_AssetGUID: 16c046632cf8e624c9737ca97957db76
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+    <PrizeId>k__BackingField: 16c046632cf8e624c9737ca97957db76
   <Tags>k__BackingField:
   - m_AssetGUID: 4c9983e3cc9833643b939f50a08bd694
     m_SubObjectName: 
@@ -5934,6 +5940,7 @@ MonoBehaviour:
   <PrizeManager>k__BackingField: {fileID: 735542365}
   <DecalManager>k__BackingField: {fileID: 2017690491}
   <ItemManager>k__BackingField: {fileID: 125246489}
+  <TagManager>k__BackingField: {fileID: 0}
   <GameDiscManager>k__BackingField: {fileID: 1479358425}
 --- !u!1 &1576585833
 GameObject:

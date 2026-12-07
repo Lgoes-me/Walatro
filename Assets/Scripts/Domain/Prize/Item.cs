@@ -23,9 +23,10 @@ public class Item : IPrize, IInfoDescriptor
         return Application.Instance.GetService<PrefabService>().InstantiateItemPrize(this, parent);
     }
 
-    public void AddPrize()
+    public UniTask AddPrize()
     {
         Application.Instance.GetService<PlayerService>().AddItem(this);
+        return UniTask.CompletedTask;
     }
 
     public string GetDescription() => Description;

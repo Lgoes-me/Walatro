@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class GameDisc: IBaseEventData, IInfoDescriptor, IPrize
@@ -53,9 +54,10 @@ public class GameDisc: IBaseEventData, IInfoDescriptor, IPrize
         return disc;
     }
 
-    public void AddPrize()
+    public UniTask AddPrize()
     {
         Application.Instance.GetService<GameDiscService>().ReceiveNewDisc(this);
+        return UniTask.CompletedTask;
     }
 
     public void TriggerEventDelegate()

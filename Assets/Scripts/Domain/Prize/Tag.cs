@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class Tag : IPrize, IInfoDescriptor
@@ -28,9 +29,10 @@ public class Tag : IPrize, IInfoDescriptor
         return Application.Instance.GetService<PrefabService>().InstantiateTagPrize(this, parent);
     }
 
-    public void AddPrize()
+    public UniTask AddPrize()
     {
         Application.Instance.GetService<PlayerService>().LevelGameUp(GameTag);
+        return UniTask.CompletedTask;
     }
 
     public string GetDescription() => string.Format(Description);

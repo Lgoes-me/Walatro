@@ -1,9 +1,10 @@
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 public interface IPrize
 {
     string Id { get; }
 
     BasePrizeController InstantiateButtonPrefab(Transform parent);
-    void AddPrize();
+    UniTask AddPrize();
 }

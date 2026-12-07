@@ -1,5 +1,5 @@
-using UnityEngine;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 public class Modifier : IPrize, IBaseEventData, IInfoDescriptor
 {
@@ -34,9 +34,9 @@ public class Modifier : IPrize, IBaseEventData, IInfoDescriptor
         return Application.Instance.GetService<PrefabService>().InstantiateModifierPrize(this, parent);
     }
     
-    public void AddPrize()
+    public async UniTask AddPrize()
     {
-        Application.Instance.GetService<ModifierService>().AddModifier(this).Forget();
+        await Application.Instance.GetService<ModifierService>().AddModifier(this);
     }
 
     public async UniTask DoCreatedEvent()

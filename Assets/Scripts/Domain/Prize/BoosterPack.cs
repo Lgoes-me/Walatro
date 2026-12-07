@@ -19,6 +19,11 @@ public class BoosterPack
     {
         Prizes = prizes;
     }
+
+    public void UseReroll()
+    {
+        HasReroll = false;
+    }
 }
 
 public enum PrizeType
