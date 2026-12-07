@@ -14,8 +14,10 @@ public class PrizeManager : MonoBehaviour
 
     private BoosterPack BoosterPack { get; set; }
     private Action RerollItemsAction { get; set; }
+    
+    private UniTaskCompletionSource TaskCompletionSource { get; set; }
 
-    public void Show(BoosterPack boosterPack, Action rerollItems)
+    public UniTask Show(BoosterPack boosterPack, Action rerollItems)
     {
         GameSaveService = Application.Instance.GetService<GameSaveService>();
         PrizeService = Application.Instance.GetService<PrizeService>();
@@ -23,6 +25,7 @@ public class PrizeManager : MonoBehaviour
 
         BoosterPack = boosterPack;
         RerollItemsAction = rerollItems;
+        TaskCompletionSource ??= new UniTaskCompletionSource();
 
         InterfaceService.ScreenMouseDetector.Disable();
         
@@ -50,6 +53,8 @@ public class PrizeManager : MonoBehaviour
         RerollButton.gameObject.SetActive(BoosterPack.HasReroll);
 
         gameObject.SetActive(true);
+
+        return TaskCompletionSource.Task;
     }
     
     private async UniTask SelectItem(int i)
@@ -60,6 +65,7 @@ public class PrizeManager : MonoBehaviour
         await BoosterPack.Prizes[i].AddPrize();
         
         //desativa outros botoes
+        CloseModal();
         InterfaceService.ScreenMouseDetector.Enable();
     }
 
@@ -68,6 +74,12 @@ public class PrizeManager : MonoBehaviour
         //feedback visual
         //load desativando botões
         gameObject.SetActive(false);
-        RerollItemsAction.Invoke();
+        RerollItemsAction?.Invoke();
+    }
+    
+    protected void CloseModal()
+    {
+        TaskCompletionSource?.TrySetResult();
+        TaskCompletionSource = null;
     }
 }

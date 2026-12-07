@@ -34,22 +34,22 @@ public class EnvironmentService: MonoBehaviour, IService, IOnGameOver
     public async UniTask GivePrize()
     {
         var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
-        PrizeManager.Show(boosterPack, RerollItems);
+        await PrizeManager.Show(boosterPack, RerollItems);
 
         async void RerollItems()
         {
             var prizes = await Application.Instance.GetService<PrizeService>().GetPrizeItems(boosterPack.PrizeType);
             boosterPack.SetPrizes(prizes);
             boosterPack.UseReroll();
-            PrizeManager.Show(boosterPack, RerollItems);
+            await PrizeManager.Show(boosterPack, RerollItems);
         }
     }
     
-    public void ShowTarotOptions(BoosterPack boosterPack, Tarot tarot)
+    public async UniTask ShowTarotOptions(BoosterPack boosterPack, Tarot tarot)
     {
-        PrizeManager.Show(boosterPack, RerollItems);
+        await PrizeManager.Show(boosterPack, RerollItems);
 
-        void RerollItems()
+        async void RerollItems()
         {
             var prizes = new List<IPrize>();
 
@@ -62,7 +62,7 @@ public class EnvironmentService: MonoBehaviour, IService, IOnGameOver
 
             boosterPack.SetPrizes(prizes);
             boosterPack.UseReroll();
-            PrizeManager.Show(boosterPack, RerollItems);
+            await PrizeManager.Show(boosterPack, RerollItems);
         }
     }
 }

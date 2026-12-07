@@ -43,7 +43,7 @@ public class StartScene : BaseScene<StartSceneData>
                 await Application.StartServices();
             }
 
-            await SceneService.OpenScene(new PrizeSceneData());
+            await SceneService.OpenScene(new NextGameplaySceneData());
         }
         else
         {

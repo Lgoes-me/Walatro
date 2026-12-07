@@ -172,7 +172,7 @@ public class GameplayScene : BaseScene<GameplaySceneData>
         GameplayService.NextGameplay();
 
         await UniTask.Delay(TimeSpan.FromSeconds(1), ignoreTimeScale: false);
-        await SceneService.OpenScene(new PrizeSceneData());
+        await SceneService.OpenScene(new NextGameplaySceneData());
     }
     
     private async UniTask GameOver()

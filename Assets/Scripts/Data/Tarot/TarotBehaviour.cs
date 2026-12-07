@@ -30,11 +30,10 @@ public class ChooseBetweenXRandomGames : ITarotBehaviour
 {
     [field: SerializeField] private int Cards { get; set; }
 
-    public UniTask Invoke(Tarot tarot)
+    public async UniTask Invoke(Tarot tarot)
     {
         var resultBooster = Application.Instance.GetService<PrizeService>().CreateTarotOptions(Cards, tarot);
-        Application.Instance.GetService<EnvironmentService>().ShowTarotOptions(resultBooster, tarot);
-        return UniTask.CompletedTask;
+        await Application.Instance.GetService<EnvironmentService>().ShowTarotOptions(resultBooster, tarot);
     }
 }
 
