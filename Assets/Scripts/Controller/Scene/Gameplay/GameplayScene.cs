@@ -36,7 +36,7 @@ public class GameplayScene : BaseScene<GameplaySceneData>
         EnvironmentService = Application.GetService<EnvironmentService>();
         PlayerService = Application.GetService<PlayerService>();
         
-        Gameplay = GameplayService.CreateGameplay();
+        Gameplay = GameplayService.CreateGameplay(Data.ChallengeMode);
 
         Gameplay.SetMinigames(5);
         Gameplay.SetVidas(3 + PlayerService.GetStat(Stat.VidasExtras));
@@ -55,7 +55,7 @@ public class GameplayScene : BaseScene<GameplaySceneData>
 
     private void UpdateTexts()
     {
-        CardsText.text = $"Cards: {Gameplay.Minigames.Count - (Gameplay.MinigameIndex + 1)}";
+        CardsText.text = $"Cards: {Gameplay.Minigames.Count - Gameplay.MinigameIndex}";
         LivesText.text = $"Lives: {Gameplay.Vidas}";
         ScoreToBeatText.text = $"To Beat: {Gameplay.ScoreToBeat}";
         TotalScoreText.text = $"{Gameplay.TotalScore}";
@@ -203,9 +203,11 @@ public class GameplaySceneData : BaseSceneData
     public override string SceneName => "Gameplay";
 
     public BoosterPack BoosterPack { get; set; }
+    public bool ChallengeMode { get; set; }
 
-    public GameplaySceneData(BoosterPack boosterPack)
+    public GameplaySceneData(BoosterPack boosterPack, bool challengeMode)
     {
         BoosterPack = boosterPack;
+        ChallengeMode = challengeMode;
     }
 }

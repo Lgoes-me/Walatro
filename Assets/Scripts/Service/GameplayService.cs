@@ -43,9 +43,14 @@ public class GameplayService : IService, IPreparable, IStartable
         return UniTask.CompletedTask;
     }
 
-    public Gameplay CreateGameplay()
+    public int GetNextScore(bool challengeMode)
     {
-        Gameplay = new Gameplay((int) (Levels[CurrentLevel] * ModificadorDeScore(CurrentBind)));
+        return (int) (Levels[CurrentLevel] * ModificadorDeScore(CurrentBind + (challengeMode ? 1 : 0)));
+    }
+
+    public Gameplay CreateGameplay(bool challengeMode)
+    {
+        Gameplay = new Gameplay(GetNextScore(challengeMode));
         
         return Gameplay;
     }
@@ -65,9 +70,11 @@ public class GameplayService : IService, IPreparable, IStartable
     {
         return bind switch
         {
+            -1 => 0.75f,
             0 => 1f,
             1 => 1.5f,
             2 => 2,
+            3 => 4,
             _ => 0,
         };
     }

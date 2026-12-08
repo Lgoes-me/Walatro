@@ -2,31 +2,51 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class NextGameplayScene : BaseScene<NextGameplaySceneData>
 {
     [field: SerializeField] private GameObject Spinner { get; set; }
     [field: SerializeField] private GameObject Info { get; set; }
-    [field: SerializeField] private Button NextButton { get; set; }
+
+    [field: SerializeField] private TMP_Text EasyScoreText { get; set; }
+    [field: SerializeField] private TMP_Text HardScoreText { get; set; }
+
+    [field: SerializeField] private TMP_Text EasyPrizeText { get; set; }
+    [field: SerializeField] private TMP_Text HardPrizeText { get; set; }
+
+    [field: SerializeField] private Button EasyNextButton { get; set; }
+    [field: SerializeField] private Button HardNextButton { get; set; }
 
     protected override async void Init()
     {
         Info.SetActive(false);
         Spinner.SetActive(true);
 
-        await Application.GetService<EnvironmentService>().GivePrize(Data.BoosterPack);
+        await Application.Instance.GetService<EnvironmentService>().GivePrize(Data.BoosterPack);
 
         Info.SetActive(true);
         Spinner.SetActive(false);
 
-        NextButton.onClick.RemoveAllListeners();
-        NextButton.onClick.AddListener(() => Next().Forget());
+        var easyBoosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
+        var hardBoosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
+
+        EasyScoreText.text = $"Score: {Application.Instance.GetService<GameplayService>().GetNextScore(false)}";
+        EasyPrizeText.text = $"Prize: {easyBoosterPack.PrizeType}";
+
+        HardScoreText.text = $"Score: {Application.Instance.GetService<GameplayService>().GetNextScore(true)}";
+        HardPrizeText.text = $"Prize: {hardBoosterPack.PrizeType}";
+
+        EasyNextButton.onClick.RemoveAllListeners();
+        EasyNextButton.onClick.AddListener(() => Next(easyBoosterPack, false).Forget());
+
+        HardNextButton.onClick.RemoveAllListeners();
+        HardNextButton.onClick.AddListener(() => Next(hardBoosterPack, true).Forget());
     }
 
-    private async UniTask Next()
+    private async UniTask Next(BoosterPack bootsterPack, bool challengeMode)
     {
-        var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
-        await Application.GetService<SceneService>().OpenScene(new GameplaySceneData(boosterPack));
+        await Application.GetService<SceneService>().OpenScene(new GameplaySceneData(bootsterPack, challengeMode));
     }
 }
 
