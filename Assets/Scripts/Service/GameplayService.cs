@@ -8,13 +8,13 @@ public class GameplayService : IService, IPreparable, IStartable
     public List<int> Levels = new List<int>()
     {
         100,
-        300, 
-        800,
-        2000,
-        5000,
-        11000,
-        20000,
-        35000,
+        200, //300, 
+        400, //800,
+        1500,//2000,
+        3000,//5000,
+        8000,//11000,
+        12000,//20000,
+        20000,//35000,
         50000,
     };
 

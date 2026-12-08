@@ -59,8 +59,13 @@ public class PrizeManager : MonoBehaviour
     
     private async UniTask SelectItem(int i)
     {
+        foreach(var item in Items)
+        {
+            item.gameObject.SetActive(false);
+        }
+
         gameObject.SetActive(false);
-        
+
         //feedback visual
         await BoosterPack.Prizes[i].AddPrize();
         
