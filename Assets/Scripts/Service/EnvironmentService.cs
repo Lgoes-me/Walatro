@@ -31,9 +31,8 @@ public class EnvironmentService: MonoBehaviour, IService, IOnGameOver
         return UniTask.CompletedTask;
     }
 
-    public async UniTask GivePrize()
+    public async UniTask GivePrize(BoosterPack boosterPack)
     {
-        var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
         await PrizeManager.Show(boosterPack, RerollItems);
 
         async void RerollItems()

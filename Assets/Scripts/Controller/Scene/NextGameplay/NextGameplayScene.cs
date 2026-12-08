@@ -14,7 +14,7 @@ public class NextGameplayScene : BaseScene<NextGameplaySceneData>
         Info.SetActive(false);
         Spinner.SetActive(true);
 
-        await Application.GetService<EnvironmentService>().GivePrize();
+        await Application.GetService<EnvironmentService>().GivePrize(Data.BoosterPack);
 
         Info.SetActive(true);
         Spinner.SetActive(false);
@@ -25,11 +25,19 @@ public class NextGameplayScene : BaseScene<NextGameplaySceneData>
 
     private async UniTask Next()
     {
-        await Application.GetService<SceneService>().OpenScene(new GameplaySceneData());
+        var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
+        await Application.GetService<SceneService>().OpenScene(new GameplaySceneData(boosterPack));
     }
 }
 
 public class NextGameplaySceneData : BaseSceneData
 {
     public override string SceneName => "NextGameplay";
+
+    public BoosterPack BoosterPack { get; set; }
+
+    public NextGameplaySceneData(BoosterPack boosterPack)
+    {
+        BoosterPack = boosterPack;
+    }
 }

@@ -52,10 +52,12 @@ public class MainMenuScene : BaseScene<MainMenuSceneData>
         GameSaveService.StartNewSave();
         
         await Application.StartServices();
-        
+
         await SceneService.WaitScene(new SelectDeckSceneData());
         
-        await SceneService.OpenScene(new NextGameplaySceneData());
+        var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
+
+        await SceneService.OpenScene(new NextGameplaySceneData(boosterPack));
     }
 
     private async UniTaskVoid ContinueGame()
@@ -64,7 +66,8 @@ public class MainMenuScene : BaseScene<MainMenuSceneData>
         
         await Application.StartServices();
 
-        await SceneService.OpenScene(new GameplaySceneData());
+        //Todo
+        //await SceneService.OpenScene(new GameplaySceneData());
     }
 
     private async UniTaskVoid OpenSettings()

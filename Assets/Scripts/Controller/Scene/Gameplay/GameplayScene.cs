@@ -172,7 +172,7 @@ public class GameplayScene : BaseScene<GameplaySceneData>
         GameplayService.NextGameplay();
 
         await UniTask.Delay(TimeSpan.FromSeconds(1), ignoreTimeScale: false);
-        await SceneService.OpenScene(new NextGameplaySceneData());
+        await SceneService.OpenScene(new NextGameplaySceneData(Data.BoosterPack));
     }
     
     private async UniTask GameOver()
@@ -199,4 +199,11 @@ public class GameplayScene : BaseScene<GameplaySceneData>
 public class GameplaySceneData : BaseSceneData
 {
     public override string SceneName => "Gameplay";
+
+    public BoosterPack BoosterPack { get; set; }
+
+    public GameplaySceneData(BoosterPack boosterPack)
+    {
+        BoosterPack = boosterPack;
+    }
 }

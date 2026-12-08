@@ -42,8 +42,10 @@ public class StartScene : BaseScene<StartSceneData>
                 GameSaveService.LoadLastSave();
                 await Application.StartServices();
             }
+            
+            var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
 
-            await SceneService.OpenScene(new NextGameplaySceneData());
+            await SceneService.OpenScene(new NextGameplaySceneData(boosterPack));
         }
         else
         {

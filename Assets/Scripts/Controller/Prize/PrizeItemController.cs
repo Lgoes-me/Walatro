@@ -18,11 +18,6 @@ public class PrizeItemController : MonoBehaviour, IPointerEnterHandler, IPointer
 
         Button.Init(() => action?.Invoke());
 
-        if (Child != null)
-        {
-            Destroy(Child.gameObject);
-        }
-        
         Child = Prize.InstantiateButtonPrefab(this.transform);
     }
 
@@ -42,5 +37,10 @@ public class PrizeItemController : MonoBehaviour, IPointerEnterHandler, IPointer
     private void OnDisable()
     {
         Application.Instance.GetService<InterfaceService>().InfoDescriptor.Hide();
+        
+        if (Child != null)
+        {
+            Destroy(Child.gameObject);
+        }
     }
 }
