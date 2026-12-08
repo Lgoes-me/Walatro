@@ -3608,6 +3608,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraService
   <CameraLonge>k__BackingField: {fileID: 549719521}
   <CameraPerto>k__BackingField: {fileID: 1826252360}
+  <CinemachinePanTilt>k__BackingField: {fileID: 1826252362}
+  edgeThreshold: 50
+  panSpeed: 75
+  tiltSpeed: 50
+  invertTilt: 1
+  stopWhenOutsideScreen: 1
 --- !u!1 &969903758
 GameObject:
   m_ObjectHideFlags: 0
@@ -6619,6 +6625,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1826252359}
   - component: {fileID: 1826252360}
+  - component: {fileID: 1826252362}
   m_Layer: 0
   m_Name: CameraPerto
   m_TagString: Untagged
@@ -6634,13 +6641,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1826252358}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.043619405, y: 0, z: 0, w: 0.9990483}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 99.5, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1520502439}
-  m_LocalEulerAnglesHint: {x: 5, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0.03, z: 0}
 --- !u!114 &1826252360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6684,6 +6691,40 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &1826252362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826252358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62d54399b04b4fa48a73e121d4937dd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachinePanTilt
+  ReferenceFrame: 1
+  RecenterTarget: 0
+  PanAxis:
+    Value: 0
+    Center: 0
+    Range: {x: -25, y: 25}
+    Wrap: 0
+    Recentering:
+      Enabled: 1
+      Wait: 0.5
+      Time: 1
+    Restrictions: 0
+  TiltAxis:
+    Value: 0
+    Center: 0
+    Range: {x: -10, y: 20}
+    Wrap: 0
+    Recentering:
+      Enabled: 1
+      Wait: 0.5
+      Time: 0.75
+    Restrictions: 0
 --- !u!1001 &1837963587
 PrefabInstance:
   m_ObjectHideFlags: 0
