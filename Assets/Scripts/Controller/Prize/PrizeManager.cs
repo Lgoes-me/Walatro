@@ -39,11 +39,11 @@ public class PrizeManager : MonoBehaviour
             var size = Mathf.Min(BoosterPack.Size, BoosterPack.Prizes.Count) - 1;
 
             item.transform.position = new Vector3(
-                -8 + ((16/(float)(size != 0 ? size : 1) * index)), 
+                size != 0 ? (-8 + (index == 0 ? 0 : (16/(float)(index)))) : 0, 
                 item.transform.position.y, 
                 item.transform.position.z);
 
-            if(index >= BoosterPack.Size)
+            if(index > size)
             {
                 item.gameObject.SetActive(false);
             }
