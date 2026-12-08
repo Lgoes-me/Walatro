@@ -49,10 +49,12 @@ public class Gameplay
         }
     }
 
-    public UniTask NextMinigame()
+    public async UniTask NextMinigame()
     {
         MinigameIndex ++;
-        return UniTask.CompletedTask;
+
+        OnGameplayUpdatedEvent?.Invoke();
+        await UniTask.Delay(TimeSpan.FromSeconds(1), ignoreTimeScale: false);
     }
 
     public void SetVidas(int vidas)

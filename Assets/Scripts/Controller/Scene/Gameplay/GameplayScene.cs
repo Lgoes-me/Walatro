@@ -5,6 +5,7 @@ using TMPro;
 
 public class GameplayScene : BaseScene<GameplaySceneData>
 {    
+    [field: SerializeField] private TMP_Text CardsText { get; set; }
     [field: SerializeField] private TMP_Text LivesText { get; set; }
     [field: SerializeField] private TMP_Text ScoreToBeatText { get; set; }
     [field: SerializeField] private TMP_Text TotalScoreText { get; set; }
@@ -54,6 +55,7 @@ public class GameplayScene : BaseScene<GameplaySceneData>
 
     private void UpdateTexts()
     {
+        CardsText.text = $"Cards: {Gameplay.Minigames.Count - (Gameplay.MinigameIndex + 1)}";
         LivesText.text = $"Lives: {Gameplay.Vidas}";
         ScoreToBeatText.text = $"To Beat: {Gameplay.ScoreToBeat}";
         TotalScoreText.text = $"{Gameplay.TotalScore}";
