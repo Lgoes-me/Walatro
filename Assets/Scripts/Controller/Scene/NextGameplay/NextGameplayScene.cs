@@ -28,14 +28,14 @@ public class NextGameplayScene : BaseScene<NextGameplaySceneData>
         Info.SetActive(true);
         Spinner.SetActive(false);
 
-        var easyBoosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
-        var hardBoosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
+        var easyBoosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack(false);
+        var hardBoosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack(true);
 
         EasyScoreText.text = $"Score: {Application.Instance.GetService<GameplayService>().GetNextScore(false)}";
-        EasyPrizeText.text = $"Prize: {easyBoosterPack.PrizeType}";
+        EasyPrizeText.text = $"Prize: \n{(easyBoosterPack.Size < 4 ? "Small" : "Big")} {easyBoosterPack.PrizeType} Pack";
 
         HardScoreText.text = $"Score: {Application.Instance.GetService<GameplayService>().GetNextScore(true)}";
-        HardPrizeText.text = $"Prize: {hardBoosterPack.PrizeType}";
+        HardPrizeText.text = $"Prize: \n{(hardBoosterPack.Size < 4 ? "Small" : "Big")} {hardBoosterPack.PrizeType} Pack";
 
         EasyNextButton.onClick.RemoveAllListeners();
         EasyNextButton.onClick.AddListener(() => Next(easyBoosterPack, false).Forget());

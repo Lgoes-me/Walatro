@@ -55,7 +55,7 @@ public class MainMenuScene : BaseScene<MainMenuSceneData>
 
         await SceneService.WaitScene(new SelectDeckSceneData());
         
-        var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack();
+        var boosterPack = await Application.Instance.GetService<PrizeService>().CreateBoosterPack(true);
 
         await SceneService.OpenScene(new NextGameplaySceneData(boosterPack));
     }

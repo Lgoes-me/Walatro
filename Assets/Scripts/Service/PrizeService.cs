@@ -25,20 +25,20 @@ public class PrizeService : IService, IPreparable
         return UniTask.CompletedTask;
     }
     
-    public async UniTask<BoosterPack> CreateBoosterPack()
+    public async UniTask<BoosterPack> CreateBoosterPack(bool challengeMode)
     {
         var sizeRarities = new Dictionary<int, int>()
         {
-            { 3, 90 },
-            { 5, 10 },
+            { 3, 70 },
+            { 5, 10 * (challengeMode ? 3 : 1) },
         };
         
         var prizeTypeRarities = new Dictionary<PrizeType, int>()
         {
-            { PrizeType.Modifier, 60 },
-            { PrizeType.Item, 30 },
+            { PrizeType.Modifier, 60 * (challengeMode ? 2 : 1)},
+            { PrizeType.Item, 30 * (challengeMode ? 2 : 1) },
             { PrizeType.GameDisc, 40 },
-            { PrizeType.Tarot, 50 },
+            { PrizeType.Tarot, 40 },
             { PrizeType.Tag, 20 },
         };
 
