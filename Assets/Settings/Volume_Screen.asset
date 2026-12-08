@@ -15,16 +15,16 @@ MonoBehaviour:
   active: 1
   type:
     m_OverrideState: 1
-    m_Value: 3
+    m_Value: 10
   intensity:
     m_OverrideState: 1
-    m_Value: 0.657
+    m_Value: 0.075
   response:
     m_OverrideState: 1
-    m_Value: 0.699
+    m_Value: 0.7
   texture:
     m_OverrideState: 1
-    m_Value: {fileID: 0}
+    m_Value: {fileID: 2800000, guid: 2555257094c303e4fbcaafa47fb8d2b3, type: 3}
 --- !u!114 &-7519807176413129264
 MonoBehaviour:
   m_ObjectHideFlags: 3

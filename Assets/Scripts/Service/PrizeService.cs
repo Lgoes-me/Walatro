@@ -100,16 +100,16 @@ public class PrizeService : IService, IPreparable
         var prizeTasks = new List<UniTask<T2>>();
         var prizes = new List<IPrize>();
 
-        foreach (var item in prizeList)
+        foreach (var prize in toRemove)
         {
-            foreach (var prize in toRemove)
+            foreach (var item in prizeList)
             {
                 if (prize.Id != item.PrizeId)
-                    continue;
+                continue;
 
                 contentToRemove.Add(item);
-                break;      
-            }
+                break;  
+            }   
         }
 
         foreach (var element in contentToRemove)

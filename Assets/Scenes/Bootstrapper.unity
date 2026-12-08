@@ -6717,8 +6717,8 @@ MonoBehaviour:
     Restrictions: 0
   TiltAxis:
     Value: 0
-    Center: 0
-    Range: {x: -10, y: 20}
+    Center: 7
+    Range: {x: -10, y: 25}
     Wrap: 0
     Recentering:
       Enabled: 1

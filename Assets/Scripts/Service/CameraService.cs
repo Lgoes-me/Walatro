@@ -34,7 +34,7 @@ public class CameraService: MonoBehaviour, IService, IBootable
         return UniTask.CompletedTask;
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         if (CinemachinePanTilt == null) return;
 
