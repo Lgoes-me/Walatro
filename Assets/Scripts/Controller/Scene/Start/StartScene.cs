@@ -27,7 +27,8 @@ public class StartScene : BaseScene<StartSceneData>
 
     private async UniTask StartGame()
     {
-        if (!TutorialService.HasFinishedTutorial())
+        //todo inverter
+        if (TutorialService.HasFinishedTutorial())
         {
             if (!GameSaveService.PossuiContinue())
             {

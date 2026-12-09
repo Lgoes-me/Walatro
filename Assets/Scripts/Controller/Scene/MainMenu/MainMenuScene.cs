@@ -66,8 +66,7 @@ public class MainMenuScene : BaseScene<MainMenuSceneData>
         
         await Application.StartServices();
 
-        //Todo
-        //await SceneService.OpenScene(new GameplaySceneData());
+        await SceneService.OpenScene(new NextGameplaySceneData(null));
     }
 
     private async UniTaskVoid OpenSettings()

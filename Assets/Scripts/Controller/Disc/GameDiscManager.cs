@@ -55,7 +55,7 @@ public class GameDiscManager : MonoBehaviour
 
     public void PlaceAtPile(GameDiscController gameDisc)
     {
-        gameDisc.transform.position += (GameDiscService.AvailableGames?.Count ?? GameDiscService.Games.Count) * (new Vector3(0, 0.15f, 0));
+        gameDisc.transform.position += (GameDiscService.AvailableGames?.Count ?? GameDiscService.Games?.Count ?? 0) * (new Vector3(0, 0.15f, 0));
         gameDisc.transform.rotation = Quaternion.Euler(0f, UnityEngine.Random.Range(-23f, 40f), 0f);
     }
 

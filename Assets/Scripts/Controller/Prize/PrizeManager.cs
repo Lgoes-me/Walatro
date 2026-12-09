@@ -19,6 +19,11 @@ public class PrizeManager : MonoBehaviour
 
     public UniTask Show(BoosterPack boosterPack, Action rerollItems)
     {
+        foreach(var item in Items)
+        {
+            item.gameObject.SetActive(true);
+        }
+
         GameSaveService = Application.Instance.GetService<GameSaveService>();
         PrizeService = Application.Instance.GetService<PrizeService>();
         InterfaceService = Application.Instance.GetService<InterfaceService>();

@@ -22,8 +22,13 @@ public class NextGameplayScene : BaseScene<NextGameplaySceneData>
     {
         Info.SetActive(false);
         Spinner.SetActive(true);
+        
+        if (Data.BoosterPack != null)
+        {
+            await Application.Instance.GetService<EnvironmentService>().GivePrize(Data.BoosterPack);
+        }
 
-        await Application.Instance.GetService<EnvironmentService>().GivePrize(Data.BoosterPack);
+        await Application.Instance.OnShopEnter();
 
         Info.SetActive(true);
         Spinner.SetActive(false);
