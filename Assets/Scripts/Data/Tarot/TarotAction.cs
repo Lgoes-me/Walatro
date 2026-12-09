@@ -25,3 +25,57 @@ public class DuplicateGame : ITarotAction
         return UniTask.CompletedTask;
     }
 }
+
+[Serializable]
+public class GiveModifierToGame : ITarotAction
+{
+    public UniTask Invoke(GameDisc gameDisc)
+    {
+        return UniTask.CompletedTask;
+    }
+}
+
+[Serializable]
+public class GiveTagToGame : ITarotAction
+{
+    public UniTask Invoke(GameDisc gameDisc)
+    {
+        return UniTask.CompletedTask;
+    }
+}
+
+[Serializable]
+public class GiveEffectToGame : ITarotAction
+{
+    public UniTask Invoke(GameDisc gameDisc)
+    {
+        return UniTask.CompletedTask;
+    }
+}
+
+[Serializable]
+public class TradeGameForOtherGame : ITarotAction
+{
+    public UniTask Invoke(GameDisc gameDisc)
+    {
+        return UniTask.CompletedTask;
+    }
+}
+
+[Serializable]
+public class TradeGameForBooster : ITarotAction
+{
+    public UniTask Invoke(GameDisc gameDisc)
+    {
+        return UniTask.CompletedTask;
+    }
+}
+
+[Serializable]
+public class DestroyGameAndCreateSomeRandomGames : ITarotAction
+{
+    public UniTask Invoke(GameDisc gameDisc)
+    {
+        return UniTask.CompletedTask;
+    }
+}
