@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Assemblies;
+using Unity.Scripting.LifecycleManagement;
 
-public class Application : MonoBehaviour
+public partial class Application : MonoBehaviour
 {
     [field: SerializeField] public Camera MainCamera { get; set; }
 
+    [AutoStaticsCleanup]
     public static Application Instance { get; private set; }
     
     private Dictionary<Type, object> Services { get; set; }

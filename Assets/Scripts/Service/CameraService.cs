@@ -88,4 +88,10 @@ public class CameraService: MonoBehaviour, IService, IBootable
             CinemachinePanTilt.TiltAxis.Value + tiltInput * tiltSpeed * Time.deltaTime
         );
     }
+
+    public void EnableRecentering(bool enabled)
+    {
+        CinemachinePanTilt.PanAxis.Recentering.Enabled = enabled;
+        CinemachinePanTilt.TiltAxis.Recentering.Enabled = enabled;
+    }
 }

@@ -48,16 +48,7 @@ public class ScreenMouseDetector : MonoBehaviour, IPointerEnterHandler
 
     public void Disable()
     {
-        if (!Enabled)
-            return;
-
-        Cursor.visible = true;
-        uiIndicator.gameObject.SetActive(false);
-        
-        worldInput.enabled = true;
-        gameInput.enabled = false;
-
-        Enabled = false;
+        OnMouseExit();
     }
     
     public void Enable()
@@ -75,6 +66,8 @@ public class ScreenMouseDetector : MonoBehaviour, IPointerEnterHandler
 
         worldInput.enabled = false;
         gameInput.enabled = true;
+                
+        Application.Instance.GetService<CameraService>().EnableRecentering(true);
     }
 
     private void OnMouseExit()
@@ -87,5 +80,7 @@ public class ScreenMouseDetector : MonoBehaviour, IPointerEnterHandler
         
         worldInput.enabled = true;
         gameInput.enabled = false;
+
+        Application.Instance.GetService<CameraService>().EnableRecentering(false);
     }
 }
