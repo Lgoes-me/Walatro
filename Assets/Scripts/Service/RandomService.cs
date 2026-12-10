@@ -35,6 +35,49 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
     {
         return Random.Next(totalWeight);
     }
+
+    public int RandomIntValue(int minimumValue, int maximumValue)
+    {
+        return Random.Next(minimumValue, maximumValue);
+    }
+
+    public float RandomFloatValue(float minimumValue, float maximumValue)
+    {
+        return (float) Random.NextDouble() * (maximumValue - minimumValue) + minimumValue;
+    }
+    
+    public Rarity RandomRarity()
+    {
+        var rarities = new Dictionary<Rarity, int>()
+        {
+            { Rarity.Common, 50 },
+            { Rarity.Uncommon, 20 },
+            { Rarity.Rare, 15 },
+            { Rarity.Epic, 4 },
+            { Rarity.Legendary, 1 },
+        };
+        
+        return RandomElement(rarities);
+    }
+    
+    public List<T> RandomNonRepeatingList<T>(Dictionary<T, int> rarities, int count)
+    {
+        var responseList = new List<T>(); 
+        var dict = new Dictionary<T, int>(rarities);
+        
+        for (int i = 0; i < count; i++)
+        {
+            var response = RandomElement(dict);
+            
+            if (response == null)
+                break;
+            
+            dict.Remove(response);
+            responseList.Add(response);
+        }
+
+        return responseList;
+    }
     
     public List<T> RandomNonRepeatingList<T>(List<T> baseList, int count)
     {
@@ -55,36 +98,7 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         return responseList;
     }
     
-    public T RandomElement<T>(List<T> list)
-    {
-        if (list.Count == 0)
-        {
-            return (T) default;
-        }
-
-        return list[Random.Next(list.Count)];
-    }
-    
-    public int RandomIntValue(int minimumValue, int maximumValue)
-    {
-        return Random.Next(minimumValue, maximumValue);
-    }
-    
-    public Rarity RandomRarity()
-    {
-        var rarities = new Dictionary<Rarity, int>()
-        {
-            { Rarity.Common, 50 },
-            { Rarity.Uncommon, 20 },
-            { Rarity.Rare, 15 },
-            { Rarity.Epic, 4 },
-            { Rarity.Legendary, 1 },
-        };
-        
-        return RandomWeightedValue(rarities);
-    }
-    
-    public T RandomWeightedValue<T>(Dictionary<T, int> rarities)
+    public T RandomElement<T>(Dictionary<T, int> rarities)
     {        
         var pesoTotal = 0;
 
@@ -109,10 +123,15 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         
         return default;
     }
-
-    public float RandomFloatValue(float minimumValue, float maximumValue)
+    
+    public T RandomElement<T>(List<T> list)
     {
-        return (float) Random.NextDouble() * (maximumValue - minimumValue) + minimumValue;
+        if (list.Count == 0)
+        {
+            return (T) default;
+        }
+
+        return list[Random.Next(list.Count)];
     }
 }
 

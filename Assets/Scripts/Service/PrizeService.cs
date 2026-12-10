@@ -43,8 +43,8 @@ public class PrizeService : IService, IPreparable
         };
 
         var boosterPack = new BoosterPack(
-            RandomService.RandomWeightedValue<int>(sizeRarities) + PlayerService.GetStat(Stat.ExtraBoosterSize),
-            RandomService.RandomWeightedValue<PrizeType>(prizeTypeRarities),
+            RandomService.RandomElement(sizeRarities) + PlayerService.GetStat(Stat.ExtraBoosterSize),
+            RandomService.RandomElement(prizeTypeRarities),
             PlayerService.GetStat(Stat.Reroll) > 0 
         );
 
@@ -89,52 +89,83 @@ public class PrizeService : IService, IPreparable
             _ => new List<IPrize>(),
         };
     }
+    
+    private UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(Dictionary<T1, int> contentDict, List<T3> toRemove)
+        where T1 : BasePrizeDataAssetReference<T2, T3>
+        where T2 : PrizeData<T3>
+        where T3 : IPrize
+    {
+        var prizeDict = new Dictionary<T1, int>(contentDict);
+        var keysToRemove = new List<T1>();
 
-    private async UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(List<T1> contentList, List<T3> toRemove) 
+        foreach (var prize in toRemove)
+        {
+            foreach (var item in prizeDict)
+            {
+                if (prize.Id == item.Key.PrizeId)
+                {
+                    keysToRemove.Add(item.Key);
+                    break;
+                }
+            }
+        }
+
+        foreach (var key in keysToRemove)
+        {
+            prizeDict.Remove(key);
+        }
+
+        var selectedAssets = RandomService.RandomNonRepeatingList(prizeDict, 6);
+        return LoadPrizesAsync<T1, T2, T3>(selectedAssets);
+    }
+
+    private UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(List<T1> contentList, List<T3> toRemove)
         where T1 : BasePrizeDataAssetReference<T2, T3>
         where T2 : PrizeData<T3>
         where T3 : IPrize
     {
         var prizeList = new List<T1>(contentList);
-        var contentToRemove = new List<T1>();
-        var prizeTasks = new List<UniTask<T2>>();
-        var prizes = new List<IPrize>();
 
         foreach (var prize in toRemove)
         {
-            foreach (var item in prizeList)
+            for (int i = prizeList.Count - 1; i >= 0; i--)
             {
-                if (prize.Id != item.PrizeId)
-                continue;
-
-                contentToRemove.Add(item);
-                break;  
-            }   
+                if (prize.Id == prizeList[i].PrizeId)
+                {
+                    prizeList.RemoveAt(i);
+                    break;
+                }
+            }
         }
 
-        foreach (var element in contentToRemove)
-        {
-            prizeList.Remove(element);
-        }
+        var selectedAssets = RandomService.RandomNonRepeatingList(prizeList, 6);
+        
+        return LoadPrizesAsync<T1, T2, T3>(selectedAssets);
+    }
 
-        var prizeDataAssets = RandomService.RandomNonRepeatingList(prizeList, 6);
-
+    private async UniTask<List<IPrize>> LoadPrizesAsync<T1, T2, T3>(IEnumerable<T1> prizeDataAssets)
+        where T1 : BasePrizeDataAssetReference<T2, T3>
+        where T2 : PrizeData<T3>
+        where T3 : IPrize
+    {
+        var prizeTasks = new List<UniTask<T2>>();
         foreach (var prizeDataAsset in prizeDataAssets)
         {
             prizeTasks.Add(prizeDataAsset.LoadAssetAsyncIfValid());
         }
 
         var loadedDatas = await UniTask.WhenAll(prizeTasks);
-        
+        var prizes = new List<IPrize>(loadedDatas.Length);
+
         foreach (var prizeData in loadedDatas)
         {
-            if (prizeData == null)
-                continue;
-
-            var prize = prizeData.ToDomain();
-            prizes.Add(prize);
+            if (prizeData != null)
+            {
+                prizes.Add(prizeData.ToDomain());
+            }
         }
 
         return prizes;
     }
+
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -10,11 +11,11 @@ using UnityEditor;
 public class ContentService : MonoBehaviour, IService, IPreparable
 {
     [field: SerializeField] public List<GameBoxDataAssetReference> GameBoxes { get; private set; }
-    [field: SerializeField] public List<GameDiscDataAssetReference> GameDiscs { get; private set; }
-    [field: SerializeField] public List<ModifierDataAssetReference> Modifiers { get; private set; }
-    [field: SerializeField] public List<ItemDataAssetReference> Items { get; private set; }
+    [field: SerializeField] public Dictionary<GameDiscDataAssetReference, int> GameDiscs { get; private set; }
+    [field: SerializeField] public Dictionary<ModifierDataAssetReference, int> Modifiers { get; private set; }
+    [field: SerializeField] public Dictionary<ItemDataAssetReference, int> Items { get; private set; }
     
-    [field: SerializeField] public List<TarotDataAssetReference> Tarots { get; private set; }
+    [field: SerializeField] public Dictionary<TarotDataAssetReference, int> Tarots { get; private set; }
     [field: SerializeField] public List<TagDataAssetReference> Tags { get; private set; }
     
     private Dictionary<string, GameBoxDataAssetReference> AvailableGameBoxes { get; set; }
@@ -81,10 +82,10 @@ public class ContentService : MonoBehaviour, IService, IPreparable
     private void ForceLoadContent()
     {
         GameBoxes = Extensions.LoadAllAdressablesOfType<GameBoxDataAssetReference, GameBoxData>("Assets/Datas/Boxes");
-        GameDiscs = Extensions.LoadAllPrizeAdressablesOfType<GameDiscDataAssetReference, GameDiscData, GameDisc>("Assets/Datas/Discs");
-        Modifiers = Extensions.LoadAllPrizeAdressablesOfType<ModifierDataAssetReference, ModifierData, Modifier>("Assets/Datas/Modifiers");
-        Items = Extensions.LoadAllPrizeAdressablesOfType<ItemDataAssetReference, ItemData, Item>("Assets/Datas/Items");
-        Tarots = Extensions.LoadAllPrizeAdressablesOfType<TarotDataAssetReference, TarotData, Tarot>("Assets/Datas/Tarots");
+        GameDiscs = Extensions.LoadAllPrizeAdressablesOfTypeToDict<GameDiscDataAssetReference, GameDiscData, GameDisc>("Assets/Datas/Discs");
+        Modifiers = Extensions.LoadAllPrizeAdressablesOfTypeToDict<ModifierDataAssetReference, ModifierData, Modifier>("Assets/Datas/Modifiers");
+        Items = Extensions.LoadAllPrizeAdressablesOfTypeToDict<ItemDataAssetReference, ItemData, Item>("Assets/Datas/Items");
+        Tarots = Extensions.LoadAllPrizeAdressablesOfTypeToDict<TarotDataAssetReference, TarotData, Tarot>("Assets/Datas/Tarots");
         Tags = Extensions.LoadAllPrizeAdressablesOfType<TagDataAssetReference, TagData, Tag>("Assets/Datas/Tags");
 
         EditorUtility.SetDirty(this);

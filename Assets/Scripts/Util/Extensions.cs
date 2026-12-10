@@ -46,6 +46,18 @@ public static class Extensions
         return services;
     }
     
+    public static Dictionary<string, T> ToAssetReferenceDictionary<T>(this Dictionary<T, int> list) where T : AssetReference
+    {
+        var dictionary = new Dictionary<string, T>();
+
+        foreach (var (item, rarity) in list)
+        {
+            dictionary.Add(item.AssetGUID, item);
+        }
+        
+        return dictionary;
+    }
+
     public static Dictionary<string, T> ToAssetReferenceDictionary<T>(this List<T> list) where T : AssetReference
     {
         var dictionary = new Dictionary<string, T>();
@@ -103,6 +115,23 @@ public static class Extensions
         return list;
     }
 
+    public static Dictionary<T, int> LoadAllAdressablesOfTypeDict<T, T1>(string folder = "Assets") 
+        where T : AssetReferenceT<T1>
+        where T1 : ScriptableObject
+    {
+        var dict = new Dictionary<T, int>();
+
+        foreach (var file in AssetDatabase.FindAssets($"t:{typeof(T1)}", new[] {folder}))
+        {
+            var assetPath = AssetDatabase.GUIDToAssetPath(file);
+            var assetGUID = AssetDatabase.AssetPathToGUID(assetPath);
+            
+            dict.Add((T) Activator.CreateInstance(typeof(T), assetGUID), 0);
+        }
+        
+        return dict;
+    }
+
     public static List<T> LoadAllAdressablesOfType<T, T1>(string folder = "Assets") 
         where T : AssetReferenceT<T1>
         where T1 : ScriptableObject
@@ -118,6 +147,25 @@ public static class Extensions
         }
         
         return list;
+    }
+
+    public static Dictionary<T, int> LoadAllPrizeAdressablesOfTypeToDict<T, T1, T2>(string folder = "Assets") 
+        where T : BasePrizeDataAssetReference<T1, T2>
+        where T1 : PrizeData<T2>
+        where T2 : IPrize
+    {
+        var dict = new Dictionary<T, int>();
+
+        foreach (var file in AssetDatabase.FindAssets($"t:{typeof(T1)}", new[] {folder}))
+        {
+            var assetPath = AssetDatabase.GUIDToAssetPath(file);
+            var assetGUID = AssetDatabase.AssetPathToGUID(assetPath);
+            var assetId = AssetDatabase.LoadAssetAtPath<T1>(assetPath).Id;
+            
+            dict.Add((T) Activator.CreateInstance(typeof(T), assetGUID, assetId), 0);
+        }
+        
+        return dict;
     }
 
     public static List<T> LoadAllPrizeAdressablesOfType<T, T1, T2>(string folder = "Assets") 
