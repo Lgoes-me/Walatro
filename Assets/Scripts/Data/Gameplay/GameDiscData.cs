@@ -13,7 +13,12 @@ public class GameDiscData : PrizeData<GameDisc>
         return new GameDisc(Id, Tags, gameDiscModel.Modifier, Texture, MinigameControllerPrefab);
     }
 
-    public override GameDisc ToDomain()
+    public override GameDisc ToDomain(bool specialPrize)
+    {
+        return new GameDisc(Id, Tags, DiscModifier.None, Texture, MinigameControllerPrefab);
+    }
+
+    public GameDisc ToDomain()
     {
         return new GameDisc(Id, Tags, DiscModifier.None, Texture, MinigameControllerPrefab);
     }

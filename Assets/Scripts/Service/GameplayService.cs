@@ -43,14 +43,14 @@ public class GameplayService : IService, IPreparable, IStartable
         return UniTask.CompletedTask;
     }
 
-    public int GetNextScore(bool challengeMode)
+    public int GetNextScore(bool specialPrize)
     {
-        return (int) (Levels[CurrentLevel] * ModificadorDeScore(CurrentBind + (challengeMode ? 1 : 0)));
+        return (int) (Levels[CurrentLevel] * ModificadorDeScore(CurrentBind + (specialPrize ? 1 : 0)));
     }
 
-    public Gameplay CreateGameplay(bool challengeMode)
+    public Gameplay CreateGameplay(bool specialPrize)
     {
-        Gameplay = new Gameplay(GetNextScore(challengeMode));
+        Gameplay = new Gameplay(GetNextScore(specialPrize));
         
         return Gameplay;
     }

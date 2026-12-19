@@ -36,7 +36,7 @@ public class GameplayScene : BaseScene<GameplaySceneData>
         EnvironmentService = Application.GetService<EnvironmentService>();
         PlayerService = Application.GetService<PlayerService>();
         
-        Gameplay = GameplayService.CreateGameplay(Data.ChallengeMode);
+        Gameplay = GameplayService.CreateGameplay(Data.SpecialPrize);
 
         Gameplay.SetMinigames(5);
         Gameplay.SetVidas(3 + PlayerService.GetStat(Stat.VidasExtras));
@@ -203,11 +203,11 @@ public class GameplaySceneData : BaseSceneData
     public override string SceneName => "Gameplay";
 
     public BoosterPack BoosterPack { get; set; }
-    public bool ChallengeMode { get; set; }
+    public bool SpecialPrize { get; set; }
 
-    public GameplaySceneData(BoosterPack boosterPack, bool challengeMode)
+    public GameplaySceneData(BoosterPack boosterPack, bool specialPrize)
     {
         BoosterPack = boosterPack;
-        ChallengeMode = challengeMode;
+        SpecialPrize = specialPrize;
     }
 }

@@ -12,7 +12,7 @@ public class ItemData : PrizeData<Item>
         return new Item(Id, name, Stats.ToDomain(), Prefab, Description);
     }
 
-    public override Item ToDomain()
+    public override Item ToDomain(bool specialPrize)
     {
         return new Item(Id, name, Stats.ToDomain(), Prefab, Description);
     }

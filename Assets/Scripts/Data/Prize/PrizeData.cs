@@ -8,7 +8,7 @@ public abstract class PrizeData<T> : ScriptableObject, IIdentifiable where T : I
 {
     [field: SerializeField] public string Id { get; private set; }
 
-    public abstract T ToDomain(); 
+    public abstract T ToDomain(bool specialPrize); 
 
 #if UNITY_EDITOR
     private void OnValidate()

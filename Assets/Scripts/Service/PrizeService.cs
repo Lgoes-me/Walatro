@@ -25,31 +25,31 @@ public class PrizeService : IService, IPreparable
         return UniTask.CompletedTask;
     }
     
-    public async UniTask<BoosterPack> CreateBoosterPack(bool challengeMode)
+    public async UniTask<BoosterPack> CreateBoosterPack(bool specialPrize)
     {
         var sizeRarities = new Dictionary<int, int>()
         {
             { 3, 70 },
-            { 5, 10 * (challengeMode ? 3 : 1) },
+            { 5, specialPrize ? 30 : 10 },
         };
         
         var prizeTypeRarities = new Dictionary<PrizeType, int>()
         {
-            { PrizeType.Modifier, 60 * (challengeMode ? 2 : 1)},
-            { PrizeType.Item, 30 * (challengeMode ? 2 : 1) },
-            { PrizeType.GameDisc, 40 },
-            { PrizeType.Tarot, 40 },
-            { PrizeType.Tag, 20 },
+            { PrizeType.Item, specialPrize ? 20 : 0 },
+            { PrizeType.Modifier, specialPrize ? 60 : 20},
+            { PrizeType.Tarot, specialPrize ? 40 : 40},
+            { PrizeType.GameDisc, specialPrize ? 20 : 40},
+            { PrizeType.Tag, specialPrize ? 0 : 20},
         };
 
         var boosterPack = new BoosterPack(
             RandomService.RandomElement(sizeRarities) + PlayerService.GetStat(Stat.ExtraBoosterSize),
             RandomService.RandomElement(prizeTypeRarities),
             PlayerService.GetStat(Stat.Reroll) > 0,
-            challengeMode
+            specialPrize
         );
 
-        var prize = await GetPrizeItems(boosterPack.PrizeType, challengeMode);
+        var prize = await GetPrizeItems(boosterPack.PrizeType, specialPrize);
 
         boosterPack.SetPrizes(prize);
 
@@ -79,20 +79,20 @@ public class PrizeService : IService, IPreparable
         return boosterPack;
     }
     
-    public async UniTask<List<IPrize>> GetPrizeItems(PrizeType prizeType, bool challengeMode)
+    public async UniTask<List<IPrize>> GetPrizeItems(PrizeType prizeType, bool specialPrize)
     {
         return prizeType switch
         {
-            PrizeType.Modifier => await GetPrizes<ModifierDataAssetReference, ModifierData, Modifier>(ContentService.Modifiers, ModifierService.Modifiers, challengeMode),
-            PrizeType.Item => await GetPrizes<ItemDataAssetReference, ItemData, Item>(ContentService.Items, PlayerService.Items, challengeMode),
-            PrizeType.GameDisc => await GetPrizes<GameDiscDataAssetReference, GameDiscData, GameDisc>(ContentService.GameDiscs, new List<GameDisc>(), challengeMode),
-            PrizeType.Tarot => await GetPrizes<TarotDataAssetReference, TarotData, Tarot>(ContentService.Tarots, new List<Tarot>(), challengeMode),
-            PrizeType.Tag => await GetPrizes<TagDataAssetReference, TagData, Tag>(ContentService.Tags, new List<Tag>(), challengeMode),
+            PrizeType.Modifier => await GetPrizes<ModifierDataAssetReference, ModifierData, Modifier>(ContentService.Modifiers, ModifierService.Modifiers, specialPrize),
+            PrizeType.Item => await GetPrizes<ItemDataAssetReference, ItemData, Item>(ContentService.Items, PlayerService.Items, specialPrize),
+            PrizeType.GameDisc => await GetPrizes<GameDiscDataAssetReference, GameDiscData, GameDisc>(ContentService.GameDiscs, new List<GameDisc>(), specialPrize),
+            PrizeType.Tarot => await GetPrizes<TarotDataAssetReference, TarotData, Tarot>(ContentService.Tarots, new List<Tarot>(), specialPrize),
+            PrizeType.Tag => await GetPrizes<TagDataAssetReference, TagData, Tag>(ContentService.Tags, new List<Tag>(), specialPrize),
             _ => new List<IPrize>(),
         };
     }
     
-    private UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(Dictionary<T1, Rarity> contentDict, List<T3> toRemove, bool challengeMode)
+    private UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(Dictionary<T1, Rarity> contentDict, List<T3> toRemove, bool specialPrize)
         where T1 : BasePrizeDataAssetReference<T2, T3>
         where T2 : PrizeData<T3>
         where T3 : IPrize
@@ -117,11 +117,11 @@ public class PrizeService : IService, IPreparable
             prizeDict.Remove(key);
         }
 
-        var selectedAssets = RandomService.RandomNonRepeatingList(prizeDict, 6, challengeMode);
-        return LoadPrizesAsync<T1, T2, T3>(selectedAssets);
+        var selectedAssets = RandomService.RandomNonRepeatingList(prizeDict, 6, specialPrize);
+        return LoadPrizesAsync<T1, T2, T3>(selectedAssets, specialPrize);
     }
 
-    private UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(List<T1> contentList, List<T3> toRemove, bool challengeMode)
+    private UniTask<List<IPrize>> GetPrizes<T1, T2, T3>(List<T1> contentList, List<T3> toRemove, bool specialPrize)
         where T1 : BasePrizeDataAssetReference<T2, T3>
         where T2 : PrizeData<T3>
         where T3 : IPrize
@@ -140,12 +140,12 @@ public class PrizeService : IService, IPreparable
             }
         }
 
-        var selectedAssets = RandomService.RandomNonRepeatingList(prizeList, 6, challengeMode);
+        var selectedAssets = RandomService.RandomNonRepeatingList(prizeList, 6, specialPrize);
         
-        return LoadPrizesAsync<T1, T2, T3>(selectedAssets);
+        return LoadPrizesAsync<T1, T2, T3>(selectedAssets, specialPrize);
     }
 
-    private async UniTask<List<IPrize>> LoadPrizesAsync<T1, T2, T3>(IEnumerable<T1> prizeDataAssets)
+    private async UniTask<List<IPrize>> LoadPrizesAsync<T1, T2, T3>(IEnumerable<T1> prizeDataAssets, bool specialPrize)
         where T1 : BasePrizeDataAssetReference<T2, T3>
         where T2 : PrizeData<T3>
         where T3 : IPrize
@@ -163,7 +163,7 @@ public class PrizeService : IService, IPreparable
         {
             if (prizeData != null)
             {
-                prizes.Add(prizeData.ToDomain());
+                prizes.Add(prizeData.ToDomain(specialPrize));
             }
         }
 

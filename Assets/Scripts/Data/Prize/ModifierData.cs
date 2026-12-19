@@ -14,9 +14,9 @@ public class ModifierData : PrizeData<Modifier>
         return new Modifier(Id, name, Texture, GetRarity(model.Rarity), Events, Description);
     }
     
-    public override Modifier ToDomain()
+    public override Modifier ToDomain(bool specialPrize)
     {
-        return new Modifier(Id, name, Texture, Application.Instance.GetService<RandomService>().RandomRarity(), Events, Description);
+        return new Modifier(Id, name, Texture, Application.Instance.GetService<RandomService>().RandomRarity(specialPrize), Events, Description);
     }
 
     protected Rarity GetRarity(Rarity rarity)

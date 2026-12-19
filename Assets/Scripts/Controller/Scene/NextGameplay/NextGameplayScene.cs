@@ -49,9 +49,9 @@ public class NextGameplayScene : BaseScene<NextGameplaySceneData>
         HardNextButton.onClick.AddListener(() => Next(hardBoosterPack, true).Forget());
     }
 
-    private async UniTask Next(BoosterPack bootsterPack, bool challengeMode)
+    private async UniTask Next(BoosterPack bootsterPack, bool specialPrize)
     {
-        await Application.GetService<SceneService>().OpenScene(new GameplaySceneData(bootsterPack, challengeMode));
+        await Application.GetService<SceneService>().OpenScene(new GameplaySceneData(bootsterPack, specialPrize));
     }
 }
 

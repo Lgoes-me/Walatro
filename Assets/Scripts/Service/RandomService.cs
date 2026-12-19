@@ -46,9 +46,9 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         return (float) Random.NextDouble() * (maximumValue - minimumValue) + minimumValue;
     }
     
-    public Rarity RandomRarity()
+    public Dictionary<Rarity, int> GetRarities(bool specialPrize)
     {
-        var rarities = new Dictionary<Rarity, int>()
+        return new Dictionary<Rarity, int>()
         {
             { Rarity.Deactivated, 0 },
             { Rarity.Common, 50 },
@@ -57,21 +57,17 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
             { Rarity.Epic, 4 },
             { Rarity.Legendary, 1 },
         };
-        
+    }
+
+    public Rarity RandomRarity(bool specialPrize)
+    {
+        var rarities = GetRarities(specialPrize);
         return RandomElement(rarities);
     }
     
-    public List<T> RandomNonRepeatingList<T>(Dictionary<T, Rarity> rarities, int count, bool challengeMode = false)
+    public List<T> RandomNonRepeatingList<T>(Dictionary<T, Rarity> rarities, int count, bool specialPrize = false)
     {
-        var raritiesValues = new Dictionary<Rarity, int>()
-        {
-            { Rarity.Deactivated, 0 },
-            { Rarity.Common, 50 },
-            { Rarity.Uncommon, 20 },
-            { Rarity.Rare, 15 },
-            { Rarity.Epic, 4 },
-            { Rarity.Legendary, 1 },
-        };
+        var raritiesValues = GetRarities(specialPrize);
 
         var responseList = new List<T>(); 
 
@@ -96,7 +92,7 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         return responseList;
     }
 
-    public List<T> RandomNonRepeatingList<T>(Dictionary<T, int> rarities, int count, bool challengeMode = false)
+    public List<T> RandomNonRepeatingList<T>(Dictionary<T, int> rarities, int count, bool specialPrize = false)
     {
         var responseList = new List<T>(); 
         var dict = new Dictionary<T, int>(rarities);
@@ -115,7 +111,7 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         return responseList;
     }
     
-    public List<T> RandomNonRepeatingList<T>(List<T> baseList, int count, bool challengeMode = false)
+    public List<T> RandomNonRepeatingList<T>(List<T> baseList, int count, bool specialPrize = false)
     {
         var responseList = new List<T>(); 
         var list = new List<T>(baseList);
