@@ -37,7 +37,7 @@ public class EnvironmentService: MonoBehaviour, IService, IOnGameOver
 
         async void RerollItems()
         {
-            var prizes = await Application.Instance.GetService<PrizeService>().GetPrizeItems(boosterPack.PrizeType);
+            var prizes = await Application.Instance.GetService<PrizeService>().GetPrizeItems(boosterPack.PrizeType, boosterPack.SpecialEdition);
             boosterPack.SetPrizes(prizes);
             boosterPack.UseReroll();
             await PrizeManager.Show(boosterPack, RerollItems);
@@ -52,7 +52,8 @@ public class EnvironmentService: MonoBehaviour, IService, IOnGameOver
         {
             var prizes = new List<IPrize>();
 
-            var games = Application.Instance.GetService<RandomService>().RandomNonRepeatingList(Application.Instance.GetService<GameDiscService>().Games, 6);
+            var games = Application.Instance.GetService<RandomService>().RandomNonRepeatingList(Application.Instance.GetService<GameDiscService>().Games, 6, boosterPack.SpecialEdition);
+            boosterPack.SetPrizes(prizes);
 
             foreach (var game in games)
             {

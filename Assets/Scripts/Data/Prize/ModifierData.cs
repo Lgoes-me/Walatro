@@ -13,7 +13,7 @@ public class ModifierData : PrizeData<Modifier>
     {
         return new Modifier(Id, name, Texture, GetRarity(model.Rarity), Events, Description);
     }
-
+    
     public override Modifier ToDomain()
     {
         return new Modifier(Id, name, Texture, Application.Instance.GetService<RandomService>().RandomRarity(), Events, Description);

@@ -11,11 +11,11 @@ using UnityEditor;
 public class ContentService : MonoBehaviour, IService, IPreparable
 {
     [field: SerializeField] public List<GameBoxDataAssetReference> GameBoxes { get; private set; }
-    [field: SerializeField] public Dictionary<GameDiscDataAssetReference, int> GameDiscs { get; private set; }
-    [field: SerializeField] public Dictionary<ModifierDataAssetReference, int> Modifiers { get; private set; }
-    [field: SerializeField] public Dictionary<ItemDataAssetReference, int> Items { get; private set; }
+    [field: SerializeField] public Dictionary<GameDiscDataAssetReference, Rarity> GameDiscs { get; private set; }
+    [field: SerializeField] public Dictionary<ModifierDataAssetReference, Rarity> Modifiers { get; private set; }
+    [field: SerializeField] public Dictionary<ItemDataAssetReference, Rarity> Items { get; private set; }
     
-    [field: SerializeField] public Dictionary<TarotDataAssetReference, int> Tarots { get; private set; }
+    [field: SerializeField] public Dictionary<TarotDataAssetReference, Rarity> Tarots { get; private set; }
     [field: SerializeField] public List<TagDataAssetReference> Tags { get; private set; }
     
     private Dictionary<string, GameBoxDataAssetReference> AvailableGameBoxes { get; set; }

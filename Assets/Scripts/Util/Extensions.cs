@@ -46,7 +46,7 @@ public static class Extensions
         return services;
     }
     
-    public static Dictionary<string, T> ToAssetReferenceDictionary<T>(this Dictionary<T, int> list) where T : AssetReference
+    public static Dictionary<string, T> ToAssetReferenceDictionary<T, T2>(this Dictionary<T, T2> list) where T : AssetReference
     {
         var dictionary = new Dictionary<string, T>();
 
@@ -149,12 +149,12 @@ public static class Extensions
         return list;
     }
 
-    public static Dictionary<T, int> LoadAllPrizeAdressablesOfTypeToDict<T, T1, T2>(string folder = "Assets") 
+    public static Dictionary<T, Rarity> LoadAllPrizeAdressablesOfTypeToDict<T, T1, T2>(string folder = "Assets") 
         where T : BasePrizeDataAssetReference<T1, T2>
         where T1 : PrizeData<T2>
         where T2 : IPrize
     {
-        var dict = new Dictionary<T, int>();
+        var dict = new Dictionary<T, Rarity>();
 
         foreach (var file in AssetDatabase.FindAssets($"t:{typeof(T1)}", new[] {folder}))
         {
@@ -162,7 +162,7 @@ public static class Extensions
             var assetGUID = AssetDatabase.AssetPathToGUID(assetPath);
             var assetId = AssetDatabase.LoadAssetAtPath<T1>(assetPath).Id;
             
-            dict.Add((T) Activator.CreateInstance(typeof(T), assetGUID, assetId), 0);
+            dict.Add((T) Activator.CreateInstance(typeof(T), assetGUID, assetId), Rarity.Deactivated);
         }
         
         return dict;

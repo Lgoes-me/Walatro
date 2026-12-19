@@ -50,6 +50,7 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
     {
         var rarities = new Dictionary<Rarity, int>()
         {
+            { Rarity.Deactivated, 0 },
             { Rarity.Common, 50 },
             { Rarity.Uncommon, 20 },
             { Rarity.Rare, 15 },
@@ -60,7 +61,42 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         return RandomElement(rarities);
     }
     
-    public List<T> RandomNonRepeatingList<T>(Dictionary<T, int> rarities, int count)
+    public List<T> RandomNonRepeatingList<T>(Dictionary<T, Rarity> rarities, int count, bool challengeMode = false)
+    {
+        var raritiesValues = new Dictionary<Rarity, int>()
+        {
+            { Rarity.Deactivated, 0 },
+            { Rarity.Common, 50 },
+            { Rarity.Uncommon, 20 },
+            { Rarity.Rare, 15 },
+            { Rarity.Epic, 4 },
+            { Rarity.Legendary, 1 },
+        };
+
+        var responseList = new List<T>(); 
+
+        var dict = new Dictionary<T, int>();
+
+        foreach (var (item, rarity) in rarities)
+        {
+            dict.Add(item, raritiesValues[rarity]);
+        }
+        
+        for (int i = 0; i < count; i++)
+        {
+            var response = RandomElement(dict);
+            
+            if (response == null)
+                break;
+            
+            dict.Remove(response);
+            responseList.Add(response);
+        }
+
+        return responseList;
+    }
+
+    public List<T> RandomNonRepeatingList<T>(Dictionary<T, int> rarities, int count, bool challengeMode = false)
     {
         var responseList = new List<T>(); 
         var dict = new Dictionary<T, int>(rarities);
@@ -79,7 +115,7 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         return responseList;
     }
     
-    public List<T> RandomNonRepeatingList<T>(List<T> baseList, int count)
+    public List<T> RandomNonRepeatingList<T>(List<T> baseList, int count, bool challengeMode = false)
     {
         var responseList = new List<T>(); 
         var list = new List<T>(baseList);
