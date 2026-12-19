@@ -51,11 +51,11 @@ public class RandomService : IService, IPreparable, IStartable, IOnShopEnter
         return new Dictionary<Rarity, int>()
         {
             { Rarity.Deactivated, 0 },
-            { Rarity.Common, 50 },
-            { Rarity.Uncommon, 20 },
-            { Rarity.Rare, 15 },
-            { Rarity.Epic, 4 },
-            { Rarity.Legendary, 1 },
+            { Rarity.Common, specialPrize ? 20 : 50 },
+            { Rarity.Uncommon, specialPrize ? 30 : 20 },
+            { Rarity.Rare, specialPrize ? 20 : 15 },
+            { Rarity.Epic, specialPrize ? 10 : 4 },
+            { Rarity.Legendary, specialPrize ? 5 : 1 },
         };
     }
 
